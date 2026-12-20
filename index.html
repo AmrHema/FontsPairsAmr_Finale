@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منسّق الخطوط الاحترافي - Font Pairs Studio Ultimate (102 توليفة + توليف ذكي من الجهاز)</title>
+<style>
+:root{
+  --bg:#f3f2ee;--card:#ffffff;--ink:#18181b;--mut:#686872;--line:#e2e0d8;
+  --acc:#3b44d4;--acc-soft:#eef0ff;--ok:#15803d;--ok-soft:#e3f6e9;--warn:#b45309;--warn-soft:#fdf0d8;--bad:#b91c1c;
+  --r:16px;--sh:0 12px 32px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#111113;--card:#1b1b1f;--ink:#f4f4f6;--mut:#9c9ca6;--line:#2d2d35;--acc:#8188ff;--acc-soft:#232540;--ok:#4ade80;--ok-soft:#14301f;--warn:#fbbf24;--warn-soft:#33270d;--sh:0 12px 32px rgba(0,0,0,.38)}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select,input[type=text],input[type=search],textarea{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:7px 12px;min-height:39px;transition:.15s ease}
+button{cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.on,button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.sm{min-height:30px;padding:3px 10px;font-size:12px;border-radius:9px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{max-width:1320px;margin:auto;padding:20px 18px 8px}
+.top-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+h1{font-size:23px;margin:0;letter-spacing:-.3px}
+header p{margin:3px 0 12px;color:var(--mut);font-size:13.5px}
+.how{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:8px 0 10px;padding:0;counter-reset:s}
+.how li{counter-increment:s;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px 4px 6px}
+.how li::before{content:counter(s);width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:12px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;min-height:33px;padding:4px 12px;border-radius:9px;font-size:13px;font-weight:600;background:transparent}
+.seg button.on{background:var(--acc);color:#fff}
+#cats{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+#cats button{font-weight:600;font-size:13px;border-radius:99px;padding:5px 14px;min-height:36px;display:flex;gap:6px;align-items:center}
+#cats button small{opacity:.7;font-weight:500}
+details{margin-top:11px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:9px 14px}
+summary{cursor:pointer;font-weight:700;font-size:13.5px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin-top:10px}
+.rule{display:flex;gap:9px;align-items:flex-start;font-size:13px;background:var(--bg);border-radius:12px;padding:9px 11px}
+.rule b{flex:0 0 24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:12px}
+.dom-intro{margin:10px 2px 0;color:var(--mut);font-size:13.5px}
+
+main{max-width:1320px;margin:auto;padding:12px 18px 60px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:start}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}}
+.ctx-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.contrast-pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;gap:5px}
+.dot-c{width:8px;height:8px;border-radius:50%;display:inline-block}
+.poster-sticky{position:sticky;top:14px;z-index:5;background:var(--bg);padding-bottom:8px}
+@media(max-width:960px){.poster-sticky{position:static}}
+.poster-stage{display:flex;justify-content:center;align-items:center;background:rgba(128,128,128,.06);border:1px dashed var(--line);border-radius:22px;padding:18px;min-height:380px}
+.aside-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;position:sticky;top:14px;z-index:6}
+@media(max-width:960px){.aside-tabs{position:static}}
+.aside-tabs button{border:0;background:transparent;border-radius:10px;padding:7px 4px;font-size:12px;font-weight:700;min-height:36px;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.aside-tabs button.on{background:var(--acc);color:#fff}
+.tab-pane{display:none;flex-direction:column;gap:13px}
+.tab-pane.on{display:flex}
+.custom-cols{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);font-weight:600}
+.custom-cols label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.custom-cols input[type=color]{width:26px;height:26px;border:1px solid var(--line);border-radius:6px;padding:1px;background:var(--card);cursor:pointer}
+.dyn-row-wrap{display:flex;gap:5px;align-items:center}
+.dyn-row-wrap input[type=text]{flex:1;min-width:0}
+
+/* ===== البوستر ===== */
+#poster{border-radius:18px;padding:38px 32px;width:100%;max-width:560px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;border:1px solid rgba(0,0,0,.06);box-shadow:var(--sh);overflow:hidden;position:relative;transition:background .25s ease}
+#poster.fmt-45{aspect-ratio:4/5;max-width:500px}
+#poster.fmt-11{aspect-ratio:1/1;max-width:500px}
+#poster.fmt-916{aspect-ratio:9/16;max-width:360px}
+#poster.fmt-land{aspect-ratio:16/10;max-width:640px;padding:28px 36px}
+#poster>*{max-width:100%;overflow-wrap:anywhere;outline:none;border-radius:6px}
+#poster [contenteditable]:focus{box-shadow:0 0 0 2px currentColor}
+.p-kick{text-transform:uppercase;letter-spacing:.4em;font-weight:600;font-size:12px;line-height:1.5;opacity:.9;direction:ltr;unicode-bidi:plaintext}
+.p-ar,.p-en{line-height:1.2;width:fit-content}
+.p-sub{line-height:1.6;opacity:.92}
+.p-cta{padding:7px 24px;border-radius:99px;font-weight:700;width:fit-content;margin-top:6px;background:var(--p-bb);color:var(--p-bf)}
+.p-div{width:64px;height:3px;border-radius:99px;background:currentColor;opacity:.35;flex-shrink:0}
+/* أنماط التصميم */
+#poster.lay-punch .p-div{display:none}
+#poster.lay-lux::after,#poster.lay-tech::after{content:"";position:absolute;inset:14px;border:1px solid currentColor;opacity:.35;pointer-events:none;border-radius:10px}
+#poster.lay-tech::after{border-color:var(--p-e);opacity:.7;border-radius:4px}
+#poster.lay-lux{gap:16px}
+#poster.lay-lux .p-div{width:76px;height:1px;opacity:.55}
+#poster.lay-lux .p-cta{background:transparent;border:1px solid currentColor;color:inherit}
+#poster.lay-poster .p-div{display:none}
+#poster.lay-poster .p-kick{background:var(--p-bb);color:var(--p-bf)!important;padding:4px 14px;border-radius:99px;letter-spacing:.3em}
+#poster.lay-clean,#poster.lay-tech,#poster.lay-data{align-items:flex-start;text-align:start}
+#poster.lay-clean{padding-inline-start:44px}
+#poster.lay-clean::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:10px;background:var(--p-e)}
+#poster.lay-clean .p-div{display:none}
+#poster.lay-clean .p-kick{border-inline-start:3px solid var(--p-e);padding-inline-start:9px}
+#poster.lay-tech{padding-inline:40px}
+#poster.lay-tech .p-div{width:100%;height:1px;opacity:.25}
+#poster.lay-tech .p-cta{background:transparent;border:1.5px solid var(--p-e);color:var(--p-e)!important;border-radius:6px}
+#poster.lay-data{border-top:12px solid var(--p-e)}
+#poster.lay-data .p-div{width:100%;height:2px;opacity:.2;border-radius:0}
+#poster.lay-data .p-cta{border-radius:6px}
+#poster.lay-editorial{gap:20px}
+#poster.lay-editorial .p-kick{letter-spacing:.55em;font-weight:500}
+#poster.lay-editorial .p-div{width:1px;height:42px;opacity:.5}
+#poster.lay-editorial .p-cta{background:transparent;border-bottom:1px solid currentColor;border-radius:0;padding:4px 6px;color:inherit}
+
+.bar{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.bar.act{background:var(--card);border:1px solid var(--line);padding:8px;border-radius:14px;box-shadow:var(--sh)}
+.bar.act button{flex:1 1 auto}
+.hint{color:var(--mut);font-size:12.5px;margin:7px 0 0}
+.ph{display:flex;justify-content:space-between;align-items:center;margin:20px 0 9px;gap:8px;flex-wrap:wrap}.ph h2{font-size:15.5px;margin:0}
+.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.filters input[type=search]{flex:1;min-width:180px}
+.filters label{display:flex;gap:6px;align-items:center;font-size:13px}
+#pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px}
+.pc{position:relative;padding:14px 10px 22px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;overflow:hidden;border:2px solid var(--line);text-align:center;min-height:132px}
+.pc.sel{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.pc span{display:block;line-height:1.25;overflow-wrap:anywhere;max-width:100%}
+.pc .pc-n{position:absolute;top:6px;inset-inline-start:8px;font:700 10.5px/1 system-ui;opacity:.6}
+.pc .pc-l{position:absolute;top:6px;inset-inline-end:8px;width:9px;height:9px;border-radius:50%}
+.pc .pc-l.ok{background:#22c55e}.pc .pc-l.cm{background:#f59e0b}
+.pc small{font:10.5px/1.35 system-ui;opacity:.75;color:inherit;margin-top:6px;direction:ltr}
+.own{position:absolute;bottom:5px;inset-inline-end:8px;font:700 10px/1 system-ui;font-style:normal;padding:3px 7px;border-radius:99px;background:var(--ok-soft);color:var(--ok)}
+.own.no{background:var(--warn-soft);color:var(--warn)}
+.empty{color:var(--mut);padding:18px;text-align:center;grid-column:1/-1}
+
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.box h2{font-size:14.5px;margin:0 0 9px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+aside{display:flex;flex-direction:column;gap:13px;min-width:0}
+.info{margin-top:14px}
+.info-h{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+.info-h .num{background:var(--ink);color:var(--bg);border-radius:9px;padding:2px 10px;font-weight:800;font-size:15px}
+.info-h b{font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.fcard{border:1px solid var(--line);border-radius:13px;padding:10px 12px;min-width:0}
+.fcard .lbl{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;color:var(--mut);font-weight:600}
+.fcard .fname{font-weight:800;font-size:16px;margin:4px 0;overflow-wrap:anywhere}
+.fcard .fs{font-size:24px;line-height:1.5;overflow-wrap:anywhere}
+.fcard .st{font-size:12px;margin-top:5px;color:var(--mut)}
+.badge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}.badge.cm{background:var(--warn-soft);color:var(--warn)}
+.bars{display:grid;gap:6px;margin:11px 0}
+.bars div{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.bars i{display:block;height:9px;border-radius:99px;background:var(--acc)}
+.bars .en i{background:#0ea5e9}
+.bars span{width:62px}
+.note{border-radius:12px;padding:9px 12px;margin-top:8px;font-size:13.5px;background:var(--bg)}
+.note h4{margin:0 0 2px;font-size:13px}
+.note p{margin:0}
+.note.tip{background:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center;font-size:12.5px}
+.chips span.c{border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-weight:600}
+.f-row{display:grid;grid-template-columns:90px 1fr;gap:7px;align-items:center;margin:7px 0;font-size:12.5px;color:var(--mut);font-weight:600}
+.f-row input[type=range]{width:100%;accent-color:var(--acc)}
+.f-row output{display:inline-block;min-width:34px;color:var(--ink)}
+.f-row select,.f-row input[type=text]{width:100%;min-height:34px;font-size:13px}
+.dyn-field label{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);font-weight:600;margin-bottom:3px}
+.dyn-field{margin-bottom:8px}
+.dyn-field input[type=text]{width:100%;min-height:38px;font-size:13.5px}
+.dyn-field input[type=checkbox]{margin-inline-start:6px}
+.palettes{display:flex;gap:6px;align-items:center}
+.pal-dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);padding:0;min-height:auto;cursor:pointer}
+.pal-dot.on{border-color:var(--acc);transform:scale(1.14)}
+.ratio-btns{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.item{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);padding:7px 0;flex-wrap:wrap}
+.item b{flex:1 1 110px;min-width:0;overflow-wrap:anywhere;font-weight:500}
+.item button{padding:3px 8px;min-height:30px;font-size:12px}
+#drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;cursor:pointer;margin:9px 0;font-size:13.5px}
+#drop.over{border-color:var(--acc);background:var(--acc-soft)}
+#mine{max-height:240px;overflow:auto}
+#dList{max-height:380px;overflow:auto;margin-top:6px}
+.df{border-top:1px solid var(--line);padding:9px 0;content-visibility:auto;contain-intrinsic-size:auto 120px}
+.df .s{font-size:24px;line-height:1.4;overflow-wrap:anywhere}
+.df small{color:var(--mut);display:block;overflow-wrap:anywhere}
+.df .acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.df button{padding:3px 8px;min-height:30px;font-size:11.5px}
+#dCtl{display:grid;gap:7px;margin-top:9px}#dCtl input{min-width:0}
+.lic-list{margin:8px 0 0;padding-inline-start:18px;font-size:13px}
+.lic-list li{margin:3px 0}
+footer{max-width:1320px;margin:0 auto;padding:0 18px 40px;color:var(--mut);font-size:12.5px}
+@media(pointer:coarse){button,select,input[type=text],input[type=search]{min-height:44px}.seg button{min-height:40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* منتقي الخطوط */
+.fp-row{display:flex;flex-direction:column;align-items:stretch;gap:2px;width:100%;text-align:start;margin:0 0 6px;padding:8px 12px;content-visibility:auto;contain-intrinsic-size:auto 72px}
+.fp-row.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc-soft)}
+.fp-n{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center;justify-content:space-between}
+.fp-s{font-size:22px;line-height:1.5;overflow-wrap:anywhere}
+#fpList{max-height:420px;overflow:auto}
+.dyn-row-wrap button{flex:none}
+/* === إضافات النسخة المدمجة الاحترافية (Ultimate) === */
+.pro-toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.pro-toolbar button.sm{display:inline-flex;align-items:center;gap:4px;font-weight:700}
+.pro-toolbar button.sm.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.poster-stage.compare-mode{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+@media(max-width:720px){.poster-stage.compare-mode{grid-template-columns:1fr}}
+#posterB{border-radius:18px;padding:30px 24px;width:100%;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;border:2px dashed var(--acc);box-shadow:var(--sh);overflow:hidden;position:relative;transition:background .25s ease}
+.poster-stage.compare-mode #posterB{display:flex}
+.compare-head{position:absolute;top:10px;inset-inline-start:10px;inset-inline-end:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;z-index:8;font-size:11px;font-weight:700}
+.compare-head select{min-height:28px;padding:2px 6px;font-size:11px;border-radius:7px;max-width:170px}
+
+/* مسار العين العربي (RTL Z-Pattern) */
+.z-overlay{display:none;position:absolute;inset:0;z-index:12;pointer-events:none}
+#poster.show-z .z-overlay{display:block}
+.z-step{position:absolute;width:30px;height:30px;border-radius:50%;background:#f59e0b;color:#111;font:900 13px/1 system-ui;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(245,158,11,.35)}
+.z-1{top:18px;right:18px}.z-2{top:18px;left:18px}.z-3{bottom:62px;right:32%}.z-4{bottom:18px;left:18px}
+
+/* مساحة فاضية 70% */
+#poster.minimal-70{padding:72px 48px!important;gap:8px!important}
+#poster.minimal-70 .p-sub{max-width:260px;font-size:13px!important;opacity:.8}
+
+/* كي فيجوال (الكلمة خلف المنتج) */
+.kv-layer{display:none;position:absolute;inset:0;pointer-events:none;z-index:1;align-items:center;justify-content:center}
+#poster.kv-mode .kv-layer{display:flex}
+.kv-word{font-size:110px;font-weight:900;opacity:.22;white-space:nowrap;line-height:1}
+.kv-box{position:absolute;width:118px;height:152px;border-radius:18px;background:linear-gradient(135deg,rgba(225,29,72,.92),rgba(15,23,42,.92));border:2px solid rgba(255,255,255,.3);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:12px;padding:8px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+#poster.kv-mode .p-ar,#poster.kv-mode .p-en,#poster.kv-mode .p-kick,#poster.kv-mode .p-sub,#poster.kv-mode .p-cta,#poster.kv-mode .p-div{position:relative;z-index:3}
+
+/* مؤشر تباين مش خناقة */
+.harmony-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:12.5px}
+.harmony-top{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:5px}
+.harmony-bar{height:7px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:5px}
+.harmony-fill{height:100%;width:90%;background:var(--ok);transition:.25s ease}
+
+/* Toast */
+#toastPro{position:fixed;bottom:22px;left:22px;background:#10b981;color:#0f172a;padding:10px 18px;border-radius:11px;font-weight:800;font-size:13px;box-shadow:0 10px 25px rgba(0,0,0,.25);opacity:0;transform:translateY(10px);transition:.25s ease;z-index:999;pointer-events:none}
+#toastPro.show{opacity:1;transform:translateY(0)}
+
+/* === واجهة PRO النظيفة والأنيقة === */
+:root, :root[data-theme="dark"] {
+  --bg:#0b1120;
+  --card:#111a2e;
+  --card-2:#17223a;
+  --ink:#f1f5f9;
+  --mut:#94a3b8;
+  --line:#24324d;
+  --acc:#3b82f6;
+  --acc-soft:rgba(59,130,246,.16);
+  --gold:#f59e0b;
+  --ok:#10b981;
+  --ok-soft:rgba(16,185,129,.16);
+  --warn:#f59e0b;
+  --warn-soft:rgba(245,158,11,.16);
+  --bad:#ef4444;
+  --cta:#e11d48;
+  --r:16px;
+  --sh:0 16px 40px rgba(0,0,0,.38);
+}
+:root[data-theme="light"] {
+  --bg:#f4f5f7;
+  --card:#ffffff;
+  --card-2:#f8fafc;
+  --ink:#0f172a;
+  --mut:#64748b;
+  --line:#e2e8f0;
+  --acc:#2563eb;
+  --acc-soft:rgba(37,99,235,.10);
+  --gold:#d97706;
+  --ok:#059669;
+  --ok-soft:rgba(5,150,105,.12);
+  --warn:#d97706;
+  --warn-soft:rgba(217,119,6,.12);
+  --bad:#dc2626;
+  --cta:#e11d48;
+  --sh:0 10px 28px rgba(15,23,42,.08);
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  transition: background .25s ease, color .25s ease;
+}
+header {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 14px 20px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+  position: relative;
+}
+.top-row { align-items: center; gap: 14px; }
+.brand-wrap { display: flex; align-items: center; gap: 12px; }
+.pro-badge {
+  background: linear-gradient(135deg,#f59e0b,#ef4444);
+  color: #fff;
+  font: 900 12px/1 system-ui;
+  padding: 7px 11px;
+  border-radius: 10px;
+  letter-spacing: .04em;
+  box-shadow: 0 4px 14px rgba(245,158,11,.35);
+}
+h1 { font-size: 20px; font-weight: 800; margin: 0; }
+header p { margin: 2px 0 0; font-size: 12.5px; color: var(--mut); }
+button, select, input[type=text], input[type=search], textarea {
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 10px;
+}
+button:hover { border-color: var(--acc); }
+button.pri { background: var(--acc); border-color: var(--acc); color: #fff; font-weight: 700; }
+#themeToggle { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12.5px; }
+#cats { margin-top: 12px; gap: 6px; }
+#cats button { background: var(--card-2); border: 1px solid var(--line); font-size: 12.5px; padding: 5px 12px; min-height: 34px; }
+#cats button.on { background: var(--acc); border-color: var(--acc); color: #fff; box-shadow: 0 4px 12px rgba(59,130,246,.3); }
+.how { display: none; }
+.dom-intro { margin-top: 10px; font-size: 12.5px; }
+#domRules { margin-top: 8px; }
+.rule { background: var(--card-2); border: 1px solid var(--line); padding: 8px 10px; font-size: 12.5px; }
+.rule b { background: var(--gold); color: #111; }
+details { background: var(--card-2); border: 1px solid var(--line); margin-top: 10px; }
+
+main {
+  max-width: 1400px;
+  padding: 18px 20px 60px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, .65fr);
+  gap: 20px;
+}
+@media(max-width: 980px) { main { grid-template-columns: minmax(0, 1fr); } }
+
+.pro-toolbar {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 9px 12px;
+  margin-top: 0;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pro-toolbar button.sm {
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  min-height: 34px;
+  padding: 4px 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.pro-toolbar button.sm.on { background: var(--acc); border-color: var(--acc); color: #fff; }
+.ctx-bar { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 7px 12px; margin-bottom: 10px; }
+.seg { background: var(--card-2); border: 1px solid var(--line); }
+.poster-stage { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: var(--sh); min-height: 420px; }
+.bar.act { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin-top: 12px; box-shadow: none; }
+.bar.act #copy { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.box h2 { color: var(--gold); font-size: 14px; font-weight: 800; }
+.fcard { background: var(--card-2); border: 1px solid var(--line); }
+.harmony-box { background: var(--card-2); border: 1px solid var(--line); margin-top: 12px; }
+.aside-tabs { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 5px; }
+.aside-tabs button { color: var(--mut); }
+.aside-tabs button.on { background: var(--acc); color: #fff; }
+.f-row input[type=range] { accent-color: var(--cta); }
+.f-row output { color: var(--gold); font-weight: 800; }
+
+.ph h2 { color: var(--gold); font-size: 16px; font-weight: 800; }
+.pc { border: 1px solid var(--line); border-radius: 14px; transition: transform .15s ease, border-color .15s ease; }
+.pc:hover { transform: translateY(-2px); border-color: var(--acc); }
+.pc.sel { border: 2px solid var(--acc); box-shadow: 0 0 0 3px var(--acc-soft); }
+footer { border-top: 1px solid var(--line); padding: 18px 20px 30px; margin-top: 20px; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top-row">
+    <div>
+      <div class="brand-wrap">
+        <span class="pro-badge">PRO</span>
+        <div>
+          <h1>منسّق الخطوط الاحترافي <span style="color:var(--acc)">Font Pairs Studio</span></h1>
+          <p>102 توليفة عربي + إنجليزي في 10 مجالات · موازنة ارتفاع الحروف (X-Height) · التوليف الذكي من خطوط جهازك · مسار العين العربي</p>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button id="themeToggle" type="button" title="تبديل خلفية فاتحة/داكنة">☀️ فاتح/داكن</button>
+      <button class="pri" id="scanTop" title="يتعرّف على الخطوط المثبّتة عندك (Chrome / Edge)">🔍 اكتشف خطوطي</button>
+      <div class="seg" id="dirSeg" aria-label="اتجاه التصميم">
+        <button data-dir="rtl" class="on">RTL عربي</button>
+        <button data-dir="ltr">LTR</button>
+      </div>
+      <div class="palettes" id="palettes" title="تغيير باليت الألوان"></div>
+    </div>
+  </div>
+  <ol class="how"><li>اختار المجال</li><li>اضغط على توليفة</li><li>عدّل النص واللون</li><li>حمّل PNG</li></ol>
+  <div id="cats"></div>
+  <p class="dom-intro" id="domIntro"></p>
+  <div class="rules" id="domRules"></div>
+  <details><summary>📘 قواعد التوليف + الترخيص (من الملف)</summary>
+    <div class="rules" id="rules101"></div>
+    <ul class="lic-list" id="licList"></ul>
+  </details>
+</header>
+
+<main>
+<section>
+  <div class="poster-sticky">
+    <div class="ctx-bar">
+      <div class="seg" id="fmtSeg" aria-label="مقاس التصميم">
+        <button data-fmt="fmt-45" class="on">بوست 4:5</button>
+        <button data-fmt="fmt-11">مربع 1:1</button>
+        <button data-fmt="fmt-916">ستوري 9:16</button>
+        <button data-fmt="fmt-land">عرضي / شهادة</button>
+      </div>
+      <span class="contrast-pill" id="contrastPill"><span class="dot-c"></span><span id="contrastTxt">تباين</span></span>
+    </div>
+
+    <div class="pro-toolbar" aria-label="أدوات التصميم الاحترافية">
+      <button class="sm" id="btnCompare" type="button">⚖️ مقارنة A/B (تحدي البرجر)</button>
+      <button class="sm" id="btnZGuide" type="button">👁 مسار العين (Z-Pattern)</button>
+      <button class="sm" id="btnMinimal" type="button">✨ مساحة فاضية 70%</button>
+      <button class="sm" id="btnKV" type="button">🖼 كي فيجوال (الكلمة خلف المنتج)</button>
+    </div>
+    <div class="poster-stage" id="posterStage">
+      <div id="poster" class="lay-punch fmt-45"></div>
+      <div id="posterB" class="lay-punch fmt-45"></div>
+    </div>
+
+    <div class="bar act">
+      <button class="pri" id="shuffle">🎲 توليفة عشوائية</button>
+      <button id="exportPng">🖼️ تحميل PNG</button>
+      <select id="pngScale" title="دقة تصدير الصورة" style="min-height:39px;padding:4px 8px;font-size:12.5px;border-radius:11px">
+        <option value="1">1x سوشيال</option>
+        <option value="2">2x عالية</option>
+      </select>
+      <button id="copy">📋 نسخ الوصفة (Canva / PS)</button>
+      <button id="fav">♡ حفظ</button>
+    </div>
+    <p class="hint" id="msg">اضغط على أي نص داخل التصميم أو عدّله من لوحة النصوص على الجانب.</p>
+  </div>
+
+  <div class="box info" id="info"></div>
+
+  <div class="ph"><h2 id="pairsTitle">✨ التوليفات</h2></div>
+  <div class="filters">
+    <input type="search" id="q" placeholder="🔍 ابحث في كل الـ 102 توليفة: اسم خط، كلمة، أو استخدام (مثلاً: عيادات، Bebas، منيو)">
+    <label><input type="checkbox" id="freeOnly"> مجاني بالكامل فقط</label>
+    <label><input type="checkbox" id="ownOnly"> اللي أقدر أستخدمه عندي بس</label>
+    <span class="hint" id="ownInfo" style="flex-basis:100%;margin:0"></span>
+  </div>
+  <div id="pairs"></div>
+</section>
+
+<aside>
+  <div class="aside-tabs" id="asideTabs" role="tablist">
+    <button data-tab="text" class="on">✏️ النص</button>
+    <button data-tab="fonts">🔤 الخطوط</button>
+    <button data-tab="local">💻 جهازي</button>
+    <button data-tab="favs">♥ محفوظ</button>
+  </div>
+
+  <div class="tab-pane on" data-pane="text">
+    <div class="box">
+      <h2><span>✏️ النصوص</span>
+        <button class="sm" id="resetTexts">↺ نص مثال التوليفة</button></h2>
+      <div id="dynFields"></div>
+      <div class="custom-cols">
+        <span>🎨 ألوان مخصصة:</span>
+        <label><input type="color" id="cBg"> خلفية</label>
+        <label><input type="color" id="cH"> عنوان</label>
+        <label><input type="color" id="cE"> إنجليزي</label>
+        <button class="sm" id="resetCols" type="button" title="الرجوع لألوان الباليت">↺</button>
+      </div>
+      <p class="hint">أي تعديل بيفضل معاك وانت بتجرّب توليفات تانية، ويتحفظ في متصفحك.</p>
+    </div>
+
+    <div class="box">
+      <h2>📐 سُلّم الأحجام والوزن والتداخل</h2>
+      <div class="ratio-btns" id="ratioBtns"></div>
+      <div id="ctrls"></div>
+      <label style="display:flex;gap:7px;align-items:center;font-size:13px;margin-top:6px"><input type="checkbox" id="autoFit" checked> تصغير النص تلقائيًا لو أكبر من التصميم</label>
+    </div>
+  </div>
+
+  <div class="tab-pane" data-pane="fonts">
+    <div class="box">
+      <h2>🔤 تغيير الخطوط</h2>
+      <div class="f-row"><span>الخط العربي</span><div class="dyn-row-wrap"><input type="text" id="ovAr" list="arFonts" dir="auto" autocomplete="off"><button class="sm pri" type="button" data-pick="ar" title="اختر من قائمة الخطوط العربي مع معاينة">🔤 اختر</button><button class="sm" type="button" data-rand="ar" title="خط عربي عشوائي">🎲</button></div></div>
+      <div class="f-row"><span>الخط الإنجليزي</span><div class="dyn-row-wrap"><input type="text" id="ovEn" list="enFonts" dir="ltr" autocomplete="off"><button class="sm" type="button" data-pick="en">🔤 اختر</button><button class="sm" type="button" data-rand="en" title="خط إنجليزي عشوائي">🎲</button></div></div>
+      <div class="f-row"><span>النص الصغير</span><div class="dyn-row-wrap"><input type="text" id="ovBody" list="arFonts" dir="auto" autocomplete="off"><button class="sm" type="button" data-pick="body">🔤 اختر</button><button class="sm" type="button" data-rand="body" title="خط عشوائي">🎲</button></div></div>
+      <div id="fpPicker" class="box" hidden style="margin-top:10px;background:var(--card-2)"></div>
+      <div class="bar" style="margin-top:6px" id="fontBtns"></div>
+      <datalist id="arFonts"></datalist><datalist id="enFonts"></datalist>
+      <p class="hint">الخط التجاري اللي مش عندك بيتعرض بديله المجاني. ارفع الخط (أو ثبّته على جهازك واضغط «اكتشف خطوطي») وهيظهر تلقائيًا بنفس اسمه.</p>
+    </div>
+  </div>
+
+  <div class="tab-pane" data-pane="local">
+    <div class="box">
+      <h2>👁️ استعراض خطوط جهازي</h2>
+      <div class="bar" style="margin:0">
+        <button class="pri" id="scan">اقرأ خطوط جهازي</button>
+        <button id="folderBtn" type="button">📁 اختر فولدر خطوط</button>
+        <input type="file" id="folder" webkitdirectory multiple hidden>
+      </div>
+      <p class="hint" id="dMsg">يعمل تلقائيًا على Chrome أو Edge بالكمبيوتر، أو اختر مجلد الخطوط يدويًا.</p>
+      <div id="dCtl" hidden>
+        <input type="text" id="dSearch" placeholder="🔍 ابحث باسم الخط">
+        <input type="text" id="dSample" value="مذكرة اللغة العربية Bonjour 2027">
+      </div>
+      <div id="dList"></div>
+    </div>
+
+    <div class="box">
+      <h2>➕ ارفع خطوطك (حتى التجارية اللي اشتريتها)</h2>
+      <label id="drop">اسحب ملفات الخطوط هنا أو اضغط للاختيار<br><small>TTF · OTF · WOFF · WOFF2</small>
+        <input type="file" id="files" multiple accept=".ttf,.otf,.woff,.woff2" hidden></label>
+      <div class="row" style="display:flex;gap:6px">
+        <input type="text" id="local" placeholder="أو اكتب اسم خط مثبّت على جهازك" style="flex:1;min-width:0">
+        <button id="addLocal">أضف</button>
+      </div>
+      <p class="hint" id="upMsg">تُحفظ الخطوط محليًا داخل متصفحك فقط.</p>
+      <div id="mine"></div>
+    </div>
+  </div>
+
+  <div class="tab-pane" data-pane="favs">
+    <div class="box">
+      <h2>♥ التنسيقات المحفوظة</h2>
+      <div id="favs"></div>
+    </div>
+  </div>
+</aside>
+</main>
+<footer>التوليفات والنصائح مبنية على ملف «خطوط تخطف العين» (Vol.05) — إعداد وتصميم بلال محمد. الأمثلة بأسماء وعروض وهمية. تأكد من رخصة الخط العربي التجاري قبل تسليم العميل.</footer>
+
+<script>
+/* ===== بيانات مستخرجة من "خطوط تخطف العين" (Vol.05) — بلال محمد ===== */
+const DOMAINS=[
+ {k:'food',n:'الأكل والمطاعم',en:'Food & Restaurants',ic:'🍔',cta:'اطلب دلوقتي',lay:'punch',
+  intro:'الأكل بيتباع بالعين الأول. خطوط تقيلة ومدوّرة وفيها حركة، والإنجليزي غالبًا سكريبت أو براش.',
+  rules:['وزن تقيل للعنوان: الخط الرفيع بيبان بارد ومش بيفتح النفس.','سكريبت أو براش للكلمة التانية عشان الحركة والطعم.','ألوان دافية (أحمر وأصفر وبرتقالي) بتشتغل أحسن مع الخطوط المدوّرة.'],
+  pals:[{bg:'#ffc21a',h:'#14110f',e:'#d62828',s:'#2a2118',bb:'#14110f',bf:'#ffc21a'},{bg:'#d62828',h:'#ffffff',e:'#ffd23f',s:'#ffe8e0',bb:'#ffd23f',bf:'#3a0a0a'},{bg:'#1e1410',h:'#ffffff',e:'#ffb000',s:'#e7d9cc',bb:'#ffb000',bf:'#1e1410'}]},
+ {k:'real',n:'العقارات',en:'Real Estate',ic:'🏙️',cta:'احجز زيارتك',lay:'lux',
+  intro:'العقار بيبيع «حياة» مش طوب. هدوء وفخامة: سريف بتباين عالي أو سانس عريض بمسافات واسعة.',
+  rules:['مساحة بيضا كتير حوالين العنوان: الزحمة بترخّص المشروع.','تباعد واسع (Letter-spacing) للإنجليزي الكابيتال بيدّي إحساس بالرقي.','لون واحد ذهبي أو ترابي كفاية، وابعد عن الألوان الصارخة.'],
+  pals:[{bg:'#0f1b33',h:'#ffffff',e:'#d6b25e',s:'#c9d1e3',bb:'#d6b25e',bf:'#0f1b33'},{bg:'#f4efe6',h:'#2b2218',e:'#8a6a35',s:'#5a4c3a',bb:'#2b2218',bf:'#f4efe6'},{bg:'#121212',h:'#f1e2b8',e:'#c9a24a',s:'#cfc7b4',bb:'#c9a24a',bf:'#121212'}]},
+ {k:'tour',n:'السياحة والسفر',en:'Tourism & Travel',ic:'🧭',cta:'احجز رحلتك',lay:'poster',
+  intro:'السياحة بتبيع حلم وتجربة. الخط العربي بيحكي عن المكان نفسه، والإنجليزي بيكمّل الحكاية.',
+  rules:['اختار خط عربي «من المكان» نفسه: الخط جزء من الهوية.','سكريبت إنجليزي للمشاعر، وسريف للفخامة.','خلي العنوان فوق صورة قوية، وماتغطّيش أهم جزء في الصورة.'],
+  pals:[{bg:'#e9c9a0',h:'#3b1d0e',e:'#a33a14',s:'#4d2c18',bb:'#3b1d0e',bf:'#f3dcbc'},{bg:'#0e1a36',h:'#ffffff',e:'#f2b84b',s:'#c4cde4',bb:'#f2b84b',bf:'#0e1a36'},{bg:'#0f5c63',h:'#ffffff',e:'#ffd98a',s:'#d6f0f0',bb:'#ffd98a',bf:'#073b40'}]},
+ {k:'prod',n:'البرودكت والمنتجات',en:'Product & FMCG',ic:'📦',cta:'اطلب الآن',lay:'clean',
+  intro:'المنتج محتاج وضوح وثقة وشخصية: جيومتريك، أو كوندنسد تقيل، أو إكستندد عريض.',
+  rules:['اسم المنتج بخط واحد ثابت في كل التصميمات: ده بيبني البراند.','اختار عربي وإنجليزي بنفس ارتفاع الحروف تقريبًا (x-height) عشان يبانوا عيلة واحدة.','العنوان القصير بخط تقيل، والمواصفات بخط عادي من نفس العيلة.'],
+  pals:[{bg:'#ffffff',h:'#101828',e:'#2563eb',s:'#475467',bb:'#2563eb',bf:'#ffffff'},{bg:'#0d0d0f',h:'#ffffff',e:'#c6f432',s:'#b8bcc6',bb:'#c6f432',bf:'#0d0d0f'},{bg:'#fde7ef',h:'#5b1233',e:'#e11d74',s:'#7a3252',bb:'#e11d74',bf:'#ffffff'}]},
+ {k:'corp',n:'الشركات و B2B',en:'Corporate & B2B',ic:'🏢',cta:'سجّل الآن',lay:'clean',
+  intro:'في B2B العميل شركة والقرار عقلاني. احترافي وواضح وحديث، بس مش ممل.',
+  rules:['وضوح القراءة أهم من الشكل: الأرقام والجداول لازم تتقري.','استخدم وزنين بس: تقيل للعناوين وعادي للنص.','ميكس السريف الإنجليزي مع السانس العربي بيدّي إحساس «مجلة أعمال».'],
+  pals:[{bg:'#0b1f4d',h:'#ffffff',e:'#5eead4',s:'#c3cde6',bb:'#5eead4',bf:'#0b1f4d'},{bg:'#f1f4f9',h:'#0f172a',e:'#1d4ed8',s:'#475569',bb:'#0f172a',bf:'#ffffff'},{bg:'#0f1a1a',h:'#f4fffd',e:'#34d399',s:'#a8c7c1',bb:'#34d399',bf:'#0f1a1a'}]},
+ {k:'med',n:'الطبي والعيادات',en:'Medical & Clinics',ic:'🩺',cta:'احجز كشفك',lay:'clean',
+  intro:'الطب بيبيع «ثقة» و«طمأنينة». وضوح ونضافة ودفا إنساني: عربي تقيل متوازن + إنجليزي رقيق.',
+  rules:['الوضوح أولًا: المريض لازم يقرا الخدمة والعرض في ثانية.','عربي تقيل + إنجليزي رقيق (سيجنتشر أو جروتسك) = ثقة + إنسانية.','ألوان باردة نضيفة (تيل وأزرق وأبيض) ولون واحد دافي للأكشن.'],
+  pals:[{bg:'#0e5c63',h:'#ffffff',e:'#a7f3d0',s:'#d4efef',bb:'#ffffff',bf:'#0e5c63'},{bg:'#0b1d3a',h:'#ffffff',e:'#38e1ff',s:'#c0cde2',bb:'#38e1ff',bf:'#0b1d3a'},{bg:'#eef8f2',h:'#0d3b2a',e:'#e8590c',s:'#3f6b58',bb:'#0d3b2a',bf:'#ffffff'}]},
+ {k:'sale',n:'التسويق والعروض',en:'Sales & Promotions',ic:'🔥',cta:'تسوّق الآن',lay:'punch',
+  intro:'الإعلان عنده ثانية يوقّف السكرول. أعلى صوت في الملف: إكستندد ومايل وكوندنسد تقيل جدًا. الرقم هو البطل.',
+  rules:['الرقم أو نسبة الخصم بأكبر حجم في التصميم كله.','خط مايل (Slant/Italic) بيدّي إحساس بالسرعة والإلحاح.','تقيل + تقيل ممكن هنا، بشرط يكون فيه فرق واضح في الحجم.'],
+  pals:[{bg:'#ffe600',h:'#111111',e:'#e11d1d',s:'#222222',bb:'#111111',bf:'#ffe600'},{bg:'#0c0c0c',h:'#ffffff',e:'#c6ff2e',s:'#d6d6d6',bb:'#c6ff2e',bf:'#0c0c0c'},{bg:'#e11d1d',h:'#ffffff',e:'#ffe600',s:'#ffe5e5',bb:'#ffe600',bf:'#111111'}]},
+ {k:'fash',n:'الفاشون والبيوتي',en:'Fashion & Beauty',ic:'👗',cta:'تسوّقي الآن',lay:'editorial',
+  intro:'الموضة والتجميل بيبيعوا ذوق وأنوثة ورقي. رفيع بتباين عالي أو سكريبت ناعم، والمساحة الفاضية جزء من التصميم.',
+  rules:['الأوزان الرفيعة (Light/Thin) بتدّي فخامة: بس كبّرها كفاية عشان تتقري.','سكريبت إنجليزي لكلمة واحدة بس، مش لجملة كاملة.','ألوان هادية (نود، بيج، أسود) والخط هو اللي يعمل الشياكة.'],
+  pals:[{bg:'#eadcd0',h:'#2a1f1a',e:'#9a6b52',s:'#5a463b',bb:'#2a1f1a',bf:'#eadcd0'},{bg:'#0e0e0e',h:'#f6f1ea',e:'#d9bd8a',s:'#bdb6aa',bb:'#d9bd8a',bf:'#0e0e0e'},{bg:'#f8e3e6',h:'#4a1424',e:'#b4234f',s:'#7a4452',bb:'#4a1424',bf:'#f8e3e6'}]},
+ {k:'tech',n:'التكنولوجيا والجيمنج والرياضة',en:'Tech, Gaming & Sports',ic:'🎮',cta:'سجّل الآن',lay:'tech',
+  intro:'بيبيعوا سرعة وطاقة ومستقبل. مربعة وبكسل ومونو وكوندنسد رياضي. النيون والزوايا الحادة بتكمّل الإحساس.',
+  rules:['الخطوط المربعة والزوايا الحادة بتقول «تكنولوجيا» من غير ما تكتبها.','المونو سبيس للتفاصيل التقنية، والكوندنسد للأرقام الرياضية.','خلفيات غامقة وألوان نيون بتخلي الخط «ينوّر».'],
+  pals:[{bg:'#070b1a',h:'#ffffff',e:'#22e3ff',s:'#9fb0d6',bb:'#22e3ff',bf:'#070b1a'},{bg:'#050505',h:'#f2f2f2',e:'#39ff14',s:'#9aa39a',bb:'#39ff14',bf:'#050505'},{bg:'#1a0b33',h:'#ffffff',e:'#ff4fd8',s:'#cdb8f0',bb:'#ff4fd8',bf:'#1a0b33'}]},
+ {k:'info',n:'الإنفوجرافيك والداتا',en:'Infographics & Data',ic:'📊',cta:'حمّل التقرير',lay:'data',
+  intro:'الإنفوجرافيك بيعيش على حاجتين: رقم يخطف العين، وكلام صغير يتقري بسهولة.',
+  rules:['الأرقام هي البطل: اختار خط أرقامه تقيلة ومتساوية العرض (Tabular).','عيلة واحدة بأوزان كتير أحسن من 3 خطوط مختلفة.','الكوندنسد والمونو للأرقام والجداول، والسانس النضيف للشرح.'],
+  pals:[{bg:'#f6f0e3',h:'#1b1b1b',e:'#e8590c',s:'#4a463d',bb:'#1b1b1b',bf:'#f6f0e3'},{bg:'#0f2347',h:'#ffffff',e:'#ffd23f',s:'#b9c6e2',bb:'#ffd23f',bf:'#0f2347'},{bg:'#ffffff',h:'#0f172a',e:'#2563eb',s:'#51607a',bb:'#2563eb',bf:'#ffffff'}]}
+];
+
+const RAW=`
+0|Knewave|400|Lalezar|1||100|55|HOT & JUICY|برجر ناري|Fire Burger|دبل تشيزي وصوص سموكي|منيو · بوست عرض · بانر · ديليفري|لالزار تقيل ومدوّر وزواياه ناعمة، ونيوويف براش بنفس الطاقة. الاتنين «بيتحركوا» ناحية اليمين والشمال فبيكمّلوا بعض.|العربي 100% والإنجليزي 55% مايل -8° وراكب على آخر سطر العربي.|-8
+0|Kaushan Script|400|Takeaway|0|Lalezar|100|50|MEET THE KING OF CRUNCH|فراخ مقرمشة|Chicks Menu|قرمشة تسمعها من أول قضمة|منيو · كي فيجوال · لوجو مطعم|عنوان تقيل أبيض + سكريبت أصفر راكب عليه + سطر صغير بمسافات واسعة. «تيك أواي» معمول مخصوص للأكل.|السكريبت الإنجليزي 50% وبلون مختلف، والكيكر فوق بـ Letter-spacing 0.4em.|-6
+0|Chewy|400|Marhey|1||70|100|SWEET TOOTH|دونتس بالنوتيلا|Glazed!|6 قطع بسعر 4|حلويات · آيس كريم · أطفال|مرهي فقاعي ومنفوخ زي الحلويات، وتشوي بنفس الروح الكرتونية. الاتنين بيضحكوا.|استخدم Stroke أبيض تخين حوالين العربي عشان يبان زي الستيكر.|0
+0|Rammetto One|400|LANTX|0|Lalezar|100|45|SHAWARMA CAMPAIGN STYLE|الجوع عليه رغيف!|Wrap It!|شاورما فراخ بالثومية|شاورما وساندوتشات · ستريت فود · سوشيال|لوك حملة الشاورما (SAIF DESIGN) على بيهانس: عربي أسود تقيل جدًا على أصفر صريح + علامة تعجب. أقرب خط ليها LANTX Bold، ورامّيتو ون إنجليزي عريض ومنفوخ بنفس «الجوع».|العربي 100% أسود، والإنجليزي 45% بالأحمر ومايل. الأسود على الأصفر لوحده بيوقّف السكرول.|-5
+0|Permanent Marker|400|29LT Zawi|0|Kufam|100|50|STREET FOOD|شاورما الشارع|No Rules!|صوص ثومية على كيفك|ستريت فود · فود ترك · شباب|زاوي كوفي حديث وقوي فيه طابع الشارع، وبيرمانانت ماركر كأنه مكتوب بقلم على الحيطة. الخشونة واحدة.|حط الإنجليزي مايل فوق العربي زي «تاج» أو تعليق مكتوب بالإيد.|-6
+0|Shrikhand|400|Beiruti|1||100|50|SINCE 1985|ميلكشيك|Retro Diner|طعم أيام زمان|كافيه ريترو · ميلك شيك · باكدجينج|بيروتي تقيل ومضغوط وفيه روح الإعلانات القديمة، وشريخاند إيطاليك ريترو منفوخ. سوا بيعملوا لوك الـ Diner الأمريكي.|استخدم ظل ملوّن مزاح (Offset shadow) بنفس لون الخلفية الغامق.|0
+0|Bowlby One|400|Kufam|1||70|100|FAMILY DEAL|بيتزا العيلة|2 FOR 1|كل يوم خميس|عروض بيتزا · وجبات|كوفام كوفي عريض ومريح للعين، وبولبي ون أعرض وأتقل للأرقام. الأرقام بتبقى هي البطل.|الرقم 150% من العنوان العربي، والعربي تحته مباشرة بنفس العرض.|0
+0|Titan One|400|Zaatar|0|Lalezar|100|50|CRUNCHY SNACK|سناكس نار|Spicy!|حار نار للجامدين بس|سناكس أطفال · باكدجينج|زعتر فيه بُعد تالت (3D) جاهز بيخلّي العنوان طالع من الشاشة، وتايتن ون مدوّر وتقيل بيكمّل الطاقة الكرتونية.|سيب العربي بلون واحد عشان الـ 3D يبان، وحط الإنجليزي جوه شريطة مايلة.|-5
+0|Bagel Fat One|400|Lazeez|0|Marhey|100|50|OVEN FRESH|كنافة بالقشطة|Bake Day|سخنة من الفرن|حلويات شرقي · مخابز · رمضان|«لذيذ» اسمه على مسمّاه: خط عريض مدوّر معمول للأكل الشرقي، وبيجل فات ون منفوخ زي العجين.|استخدم لون ذهبي/كراميل للعربي، والإنجليزي بلون الكريمة.|0
+0|Young Serif|400|Thmanyah Serif Display|1||100|50|SPECIALTY COFFEE|قهوة مختصة|Slow Brew|محمّصة على مهل|قهوة مختصة · مطاعم فاين داينينج · منيو|ثمانية سيريف عربي حديث بتباين أنيق، ويونج سيريف بنفس الدفا والتدوير. الاتنين بيقولوا «جودة» من غير صوت عالي.|سيب مسافة كبيرة حوالين العنوان، وخلي الإنجليزي أصغر بنص الحجم.|0
+0|Lilita One|400|Molsaq Arabic|0|Lalezar|100|45|CREAMY & RICH|اللذة بتتفرد|Smooth Spread|جبنة كريمي على كل لقمة|أكل وألبان · سناكس · سوشيال|ملصق خط عريض تقيل ومدوّر وفيه كشيدة طويلة بتمد الكلمة زي ما الجبنة بتتفرد. وليليتا ون مدوّر وتقيل بنفس الطراوة.|العربي 100% بكشيدة ممدودة، والإنجليزي 45% بلون الأكسنت تحته أو فوقه.|0
+1|Cormorant Garamond|500|Lyon Arabic Display|0|Thmanyah Serif Display|100|50|PRIVATE VILLAS|حياة تليق بيك|The Grand Collection|فلل مستقلة على البحر|فلل · كمبوندات فاخرة · بروشور|ليون عربي سريف أنيق بتباين عالي، وكورمورانت جاراموند كلاسيكي بنفس الرقة. ده لوك «الفخامة الهادية».|الإنجليزي Small Caps بمسافات 0.2em، والعربي بوزن ميديم مش تقيل.|0|500
+1|Italiana|400|29LT Azal|0|Reem Kufi|100|50|THE LANDMARK|أيقونة المدينة|Skyline|أبراج سكنية بإطلالة كاملة|أبراج · لوجو مشروع · بيلبورد|أزل خط عريض فيه كاليجرافي معاصر، وإيطاليانا رفيع وطويل. التناقض بين العربي الحي والإنجليزي الهادي بيعمل توازن فخم.|العربي نجم التصميم، والإنجليزي سطر رفيع فوقه بمسافات كبيرة.|0
+1|Bodoni Moda|500|Greta Arabic|0|El Messiri|100|50|PENTHOUSE|فوق كل التوقعات|Above All|بنتهاوس بحمام سباحة خاص|بنتهاوس · إعلانات مطبوعة · مجلات|جريتا عربي عصري ومتوازن، وبودوني بتباين قوي جدًا. السريف الإنجليزي بيرفع مستوى التصميم كله.|استخدم بودوني إيطاليك لكلمة واحدة بس جوه العنوان.|0
+1|Marcellus|400|PF Nuyork Arabic|0|El Messiri|100|50|GATED COMMUNITY|كمبوند هادي|Green Valley|75% مساحات خضرا|كمبوندات · سوشيال · لافتات|نيويورك عربي فيه روح السريف الكلاسيكي بس تقيل، وماركيلوس روماني هادي. سوا بيدّوا إحساس عيلة ومجتمع راقي.|كبّر الرقم (75%) بخط الإنجليزي، والعنوان العربي بالخط التقيل.|0
+1|Gloock|400|Ithra|1||100|50|ROWAD STYLE|أكثر من مجرد عقار|Beyond Property|مشاريع سكنية في شمال الرياض|مشاريع سكنية · هوية مشروع · لوحات طرق|روح حملة «رواد الخبرة» (من أقوى حملات العقار السعودي على بيهانس): كحلي وذهبي، وعربي سانس حديث نضيف + سريف إنجليزي بتباين عالي. إثراء خط سعودي مجاني.|الإنجليزي سطر واحد تحت العربي بنص الحجم، وفاصل ذهبي رفيع بينهم.|0
+1|Tenor Sans|400|Somar|0|Alexandria|100|50|SEA VIEW|البحر قدامك|Horizon Blue|شاليهات صف أول على البحر|منتجعات · شاليهات · ساحل|سومر خط عربي معاصر هادي وواضح، وتينور سانس فيه لمسة كلاسيكية رقيقة. بتنفع للساحل والمنتجعات.|اكتب الإنجليزي بكابيتال صغير، والعربي بحجم كبير وسيب الصورة تتكلم.|0
+1|Clash Display|600|Madani Arabic|0|Alexandria|100|50|NEW CAPITAL|المستقبل هنا|Towers|مكاتب وشقق ذكية|أبراج إدارية · مدن ذكية · لاندينج بيدج|مدني عربي سانس قوي وحديث، وكلاش ديسبلاي فيه حدّة وشخصية. ده لوك المشاريع «الذكية» والعاصمة الجديدة.|استخدم الإنجليزي ضخم وورا العربي كخلفية (Outline أو شفافية 15%).|0
+1|Boska|500|Harir Display|0|El Messiri|100|50|LIVE THE ART|تفاصيل فنية|Atelier|كل شقة لوحة|مشاريع مميزة · هوية فاخرة · كتالوج|حرير ديسبلاي سريف عربي ناعم وفيه تباين، وبوسكا سريف معاصر فيه حدة جميلة. ده لوك «الجاليري».|استخدم بوسكا إيطاليك للكلمة الإنجليزي، واعكس الألوان فاتح على غامق.|0
+1|Playfair Display|600|Nebras Serif|0|Amiri|100|50|HERITAGE HOMES|أصالة وفخامة|Heritage|تصميم بروح البيوت القديمة|فلل كلاسيك · مشاريع تراثية · مطبوعات|نبراس سيريف عربي بقوة النسخ وتقيل، وبلاي فير ديسبلاي بتباين عالي. الاتنين «كلاسيك» بس فيهم حياة.|حط خط رفيع (Divider) بين العربي والإنجليزي بلون ذهبي.|0
+1|Cinzel|500|GE SND Book|0|El Messiri|100|50|ROYAL ESTATES|قصور حديثة|ROYAL|مساحات تبدأ من 600 متر|قصور · مشاريع VIP · دعوات|سند بوك فيه روح الخط العربي الكلاسيكي بشكل مودرن، وسيزنل حروف رومانية منحوتة. سوا بيقولوا «ملوكي».|كل الكلام بلون ذهبي واحد على أسود، والإنجليزي كابيتال واسع.|0
+2|Great Vibes|400|Aref Ruqaa|1||100|50|OLD CAIRO WALK|حكايات القاهرة|Cairo Nights|جولة ليلية في شارع المعز|جولات سياحة تراثية · بوستر فعالية|الرقعة هي خط الشارع المصري القديم، وجريت فايبز سكريبت إنجليزي بنفس الانسيابية. الاتنين مكتوبين «بالإيد».|خلي السكريبت الإنجليزي يلفّ تحت العربي زي التوقيع.|-4
+2|Cinzel Decorative|700|Blaka|1||100|50|ANCIENT WONDERS|سحر الصخر|Petra|رحلة 3 أيام للبتراء ووادي رم|أماكن أثرية · العلا والبتراء · متاحف|بلاكا كوفي تراثي بزوايا محفورة كأنه منقوش على حجر، وسيزنل ديكوراتيف روماني منحوت. الاتنين من «عصر الحضارات».|استخدم ملمس حجر أو رمل ورا العنوان، والإنجليزي بمسافات واسعة.|0|400
+2|Yeseva One|400|Katibeh|1||100|50|MOROCCO TOURS|ألوان مراكش|Marrakech|أسواق ورياض وصحرا|المغرب · وكالات سفر · ريلز|كاتبة فيها لمسة الخط المغربي والكتابة الحرة، وييسيفا ون سريف ناعم وأنثوي. سوا بيدّوا دفا السفر.|العربي كبير ومايل شوية، والإنجليزي سطر واحد تحته.|0|400
+2|Rozha One|400|29LT Hazal|0|Reem Kufi|100|50|DESERT CAMP|ليالي البر|Desert Dreams|تخييم فاخر تحت النجوم|تخييم · صحرا · تجارب فاخرة|هزل خط عريض فيه زخرفة خفيفة وروح شرقية، وروزا ون سريف تقيل بتباين عالي. الاتنين «دراما» جميلة.|حط العربي بلون ذهبي دافي على خلفية ليل، والإنجليزي أبيض.|0
+2|Forum|400|Kaleem|0|Reem Kufi|100|50|DESERT HERITAGE|حكاية الصحرا|Desert Tales|3 ليالي في العلا|العلا والدرعية · منتجعات صحراوية · سياحة تراثية|مستوحاة من مشروع «ذات الدلال» على بيهانس: خط عربي معماري طويل زي أعمدة الحجر، وفورم إنجليزي روماني منحوت. الاتنين «عمارة قديمة».|سيب الحروف الطويلة تاخد ارتفاع التصميم، والإنجليزي كابيتال واسع تحتها.|0
+2|Satisfy|400|Cairo Play|1||100|50|SUMMER TRIPS|يلا نسافر|Let's go!|عروض الصيف لحد آخر الشهر|شركات سياحة · سوشيال · ستوريز|كايرو بلاي نسخة مرحة من كايرو بنهايات مدوّرة، وساتيسفاي سكريبت خفيف. الاتنين فيهم «روح الإجازة».|اكتب الإنجليزي بلون تاني ومايل فوق العربي.|-6
+2|Abril Fatface|400|Hacen Casablanca Heavy|0|Lalezar|100|50|SAFARI|مغامرة الصحرا|Into the Wild|سفاري ودبابات وعشا بدوي|سفاري · مغامرات · رياضات صحرا|حسن كازابلانكا تقيل وفيه طابع مغاربي، وأبريل فات فيس سريف تقيل بتباين. أوزانهم عالية فبيعلّوا صوت المغامرة.|صوّر الإنجليزي ضخم وورا العربي، والعربي على شريط غامق.|0
+2|Baloo 2|800|Baloo Bhaijaan 2|1||70|100|FAMILY TRIPS|رحلة العيلة|Fun Time|ملاهي وأكوا بارك للأطفال|رحلات عائلية · ملاهي · مدارس|بالو بهايجان وبالو 2 من نفس العيلة: نفس التدوير ونفس الوزن بالعربي والإنجليزي. ده أسهل «تجانس» ممكن تعمله.|العيلة الواحدة بتسمحلك تكتب العربي والإنجليزي بنفس الحجم تقريبًا.|0
+2|Prata|400|Gulzar|1||100|50|SPIRITUAL JOURNEY|رحلة العمر|Umrah|برامج عمرة 5 نجوم|عمرة وحج · رحلات فاخرة · دعوات|جلزار خط نستعليق رقيق جدًا وفيه روحانية، وبراتا سريف هادي بتباين ناعم. التوليفة دي محترمة وفخمة.|سيب مساحة كبيرة، وماتستخدمش أكتر من لونين.|0|400
+2|Unbounded|700|Expo Arabic|0|Alexandria|100|50|CITY BREAK|المدينة صاحية|Dubai 48h|يومين مليانين فعاليات|سياحة مدن · فعاليات · مهرجانات|إكسبو عربي سانس عصري متين، وأنباوندد عريض وجريء. سوا بيعملوا لوك المدن الحديثة والفعاليات.|الإنجليزي بعرض التصميم كله، والعربي فوقه بحجم أصغر.|0
+3|Satoshi|900|29LT Bukra|0|Alexandria|100|50|NEW LAUNCH|الجيل الجديد|AIR PRO|شحن سريع وبطارية يومين|إلكترونيات · إطلاق منتج · كي فيجوال|بُكرة من أشهر الخطوط العربية الهندسية للبراندات، وساتوشي سانس عصري حاد. الاتنين جيومتريك ونفس «البرودة الذكية».|اسم المنتج بالإنجليزي أكبر عنصر، والعربي سطر واحد قوي تحته.|0
+3|Outfit|800|Alexandria|1||70|100|BEST SELLER|نضافة تلمع|Ultra Clean|يشيل أصعب البقع من أول مرة|منظفات · FMCG · سوشيال|ألكسندريا جيومتريك مجاني وقوي بأوزان كتير، وأوتفيت بنفس الهندسة. التجانس هنا كامل.|استخدم نفس الوزن (800/Black) للاتنين، وفرّق بالحجم واللون.|0|800
+3|Anton|400|Swissra Condensed|0|Beiruti|100|50|LIMITED EDITION|طاقة مش طبيعية|POWER UP|شراب طاقة بنكهة جديدة|مشروبات طاقة · رياضة · باكدجينج|سويسرا كوندنسد تقيل ومضغوط، وأنتون كوندنسد بنفس الطول. الخطوط الطويلة دي بتملا الكادر وبتدّي قوة.|كبّر الاتنين لحد ما يلمسوا أطراف التصميم: Full-bleed type.|0
+3|Fredoka|600|Cocon Next Arabic|0|Baloo Bhaijaan 2|100|50|SOFT TOUCH|نعومة لبشرة طفلك|Baby Soft|خالي من العطور والكحول|منتجات أطفال · عناية شخصية · صحة|كوكون نكست عربي مدوّر وناعم، وفريدوكا مدوّر بنفس الإحساس. المدوّر بيقول «أمان وحنية».|ابعد عن الأوزان التقيلة هنا، وخلي الألوان باستيل.|0|600
+3|Clash Grotesk|600|Loew Next Arabic|0|Alexandria|100|50|DESIGNED TO MOVE|خطوتك أخف|Runner X|كوتشي جري بنعل ذكي|أحذية وملابس · إطلاق متجر أونلاين|لوو نكست عربي جيومتريك فيه شخصية، وكلاش جروتسك بنفس الحدة. توليفة «براند عالمي» بامتياز.|اكتب اسم المنتج مقصوص بحافة التصميم، والعربي فوقه.|0
+3|Lexend|700|Readex Pro|1||100|50|SMART HOME|بيتك بيفهمك|Smart Hub|تحكم في كل حاجة من موبايلك|تكنولوجيا منزلية · تطبيقات · شرح منتج|ريدكس برو اتعمل مخصوص عشان يمشي مع ليكسند الإنجليزي: نفس الفلسفة ونفس الأوزان. ده زوج «متصمم لبعض».|استخدم نفس الوزن ونفس الحجم تقريبًا: الاتنين متظبطين على بعض.|0
+3|Panchang|800|Hacen Extender X4 Deep|0|Kufam|100|50|WIDE AWAKE|قهوة باردة|COLD BREW|كافيين أكتر وسكر أقل|مشروبات · لوجوهات · باكدجينج|حسن إكستندر عريض جدًا، وبانشانج إكستندد بنفس العرض. العرض الزيادة بيدّي ثقة وحضور فخم.|خلي كل سطر قصير (كلمة أو اتنين) عشان العرض مايبوظش.|0
+3|Sora|700|Bahij Janna|0|Alexandria|70|100|HEALTHY CHOICE|صحي ولذيذ|Protein Bar|20 جرام بروتين في كل قطعة|منتجات صحية · مكملات · سوبرماركت|جنة خط عربي واضح وودود ومعروف بالقراءة الممتازة، وسورا جيومتريك بنفس البساطة. مثالي للمنتجات الصحية.|الرقم (20g) بالإنجليزي كبير، والعربي جملة واحدة.|0
+3|Chakra Petch|700|Zawiya|0|Kufam|100|50|PRO SERIES|أدوات المحترفين|TOOLMAX|ضمان 5 سنين|عدد وأدوات · سيارات · صناعي|زاوية كوفي مربع وحاد زي العُدّة، وشاكرا بيتش بزوايا مقصوصة. الاتنين «صناعيين» وقويين.|استخدم أسود على أصفر: ألوان التحذير بتقوّي إحساس الاحتراف.|0
+3|Syne|800|DG Bebo|0|Alexandria|100|50|FRESH DROP|لون جديد|Color Pop|6 ألوان مستوحاة من الصيف|كوزمتكس · إكسسوارات · إطلاق ألوان|دي جي بيبو عربي تقيل ومدوّر بطاقة البوب آرت، وساين إنجليزي تقيل بعرض حروف متغير فيه شخصية جريئة جدًا. توليفة «جيل زد» بامتياز.|صغّر المسافة بين السطور (Line-height 0.9) عشان الكتلة تبقى متماسكة.|0
+4|General Sans|600|Somar Sans|0|Alexandria|100|50|ANNUAL SUMMIT 2027|قمة التحول الرقمي|Scale Up|الرياض · 14 مارس|مؤتمرات · فعاليات شركات · لينكدإن|سومر سانس إكستندد عريض وواثق، وجنرال سانس نضيف ومتوازن. العريض للعنوان والنضيف للتفاصيل.|العربي إكستندد للعنوان بس، وكل التفاصيل بالإنجليزي أو بوزن أخف.|0
+4|Inter Tight|600|Graphik Arabic|0|IBM Plex Sans Arabic|70|100|CASE STUDY|نمو 3 أضعاف|+312% ROI|في 6 شهور بس|كيس ستادي · تقارير · SaaS|جرافيك عربي من أنضف الخطوط الحديثة، وإنتر تايت مضغوط شوية للأرقام الكبيرة. سوا بيدّوا إحساس «شركة تكنولوجيا كبيرة».|الأرقام بالإنجليزي بوزن تقيل، والشرح بالعربي وزن ريجولار.|0
+4|Fraunces|600|Thmanyah Sans|1||100|50|INSIGHTS|السوق بيتغير|The Report|تقرير الربع الأول 2027|تقارير · نيوزليتر · محتوى تعليمي|ثمانية سانس واضح ومجاني، وفراونسيس سريف فيه شخصية تحريرية. الميكس ده بيدّي إحساس «مجلة أعمال» محترمة.|السريف الإنجليزي للعناوين الكبيرة، والسانس العربي للنص.|0
+4|Barlow|700|DIN Next LT Arabic|0|Changa|100|50|LOGISTICS|شحنتك في وقتها|On Time.|تتبع لحظي لكل شحنة|لوجستيات · صناعة · شحن|DIN عربي صناعي ومنظم، وبارلو مستوحى من لافتات الطرق بنفس الروح. ده لوك اللوجستيات والصناعة.|استخدم الكابيتال الإنجليزي مع أسهم وخطوط مستقيمة.|0
+4|Plus Jakarta Sans|700|Diodrum Arabic|0|IBM Plex Sans Arabic|100|50|FINTECH|ادفع أسهل|Pay Smarter|حلول دفع للشركات|فنتك · بنوك رقمية · تطبيقات|ديودرم عربي هادي وحديث، وبلس جاكرتا ودود ومحترف. توليفة شائعة في شركات الفنتك الناجحة.|خليك على لونين: غامق للخلفية ولون واحد مميز للأكشن.|0
+4|Ping LT|800|Ping AR + LT|0|Readex Pro|70|100|TEAM CULTURE|انضم لفريقنا|We're Hiring|20 وظيفة جديدة|توظيف · هوية شركة · عروض تقديمية|بينج معمول عربي وإنجليزي في نفس الخط: نفس الوزن ونفس الإيقاع. لما يكون عندك خط ثنائي اللغة، ده أنضف حل.|استخدم نفس الوزن للغتين، وفرّق بالحجم بس.|0
+4|Archivo|800|Mersal Arabic|0|Alexandria|100|50|CONSULTING|قرارات أوضح|Clarity|استشارات إدارية واستراتيجية|استشارات · محاماة · محاسبة|مرسال عربي تقيل وحاد ومقروء، وأركايفو جروتسك كلاسيكي قوي. الاتنين بيقولوا «ثقة».|استخدم أبيض وأسود بس مع خط رفيع، والخط هو اللي يعمل الهيبة.|0
+4|Space Grotesk|700|Tanseek Modern Arabic|0|Readex Pro|100|50|AI SOLUTIONS|ذكاء يشتغل معاك|AI Ops|أتمتة العمليات بالذكاء الاصطناعي|AI · برمجيات · B2B Tech|تنسيق مودرن خط عربي هندسي حديث، وسبيس جروتسك فيه لمسة تقنية غريبة شوية. مناسب لشركات الذكاء الاصطناعي.|حط الإنجليزي جوه «كود بلوك» أو ليبل صغير بخلفية.|0
+4|Familjen Grotesk|700|Neckar|0|Alexandria|100|50|SUSTAINABILITY|طاقة نضيفة|Net Zero|حلول طاقة شمسية للمصانع|طاقة · استدامة · تقارير ESG|نيكار عربي سانس دافي ومرن، وفاميليين جروتسك فيه شخصية خفيفة. توليفة «إنسانية» للشركات اللي بتهتم بالاستدامة.|استخدم الأخضر بدرجتين، والإنجليزي بوزن أتقل شوية من العربي.|0
+4|Manrope|800|Avenir Arabic|0|Readex Pro|100|50|HEALTHCARE B2B|رعاية أذكى|MedCore|أنظمة إدارة المستشفيات|قطاع طبي · برمجيات · تأمين|أفينير عربي نسخة من أشهر خط جيومتريك في العالم، ومانروب حديث بنفس النعومة. هادي وموثوق.|ألوان فاتحة ونضيفة، والعناوين قصيرة.|0
+5|Herr Von Muellerhoff|400|Lifta|0|Thmanyah Sans|100|45|DIMA DENTAL STYLE|عيادات مضمونة|Hollywood Smile|ابتسامة طبيعية من أول جلسة|عيادات أسنان · تجميل أسنان · عروض طبية|لوك حملة Dental Dima بالظبط: طابقت العناوين على 2,200 خط عربي، وأقرب خط ليها Black Lifta (تقيل وزواياه مقصوصة). والإنجليزي سيجنتشر رفيع ماشي على العنوان، وأقرب ليه مجاني Herr Von Muellerhoff.|العربي 100% تيل غامق بكشيدة (عيـادات)، والسيجنتشر 45% بلون أفتح راكب على آخر كلمة.|-4
+5|Inter Tight|800|Thmanyah Serif Display|1||100|50|SABA CLINICS STYLE|إنتو أهلنا|Care is personal.|رعاية طبية لكل العيلة|مستشفيات · حملات توعية · بيلبورد|حملة SABA Clinics (من أقوى مشاريع القطاع الطبي على بيهانس) كتبت العنوان العربي بخط إيد دافي كأنه بيكلمك، وجنبه إنجليزي جروتسك تقيل ومضغوط. ثمانية سيريف ديسبلاي بلاك أقرب خط مجاني للروح دي.|العربي كبير ومكدّس على سطرين زي اللافتة، والإنجليزي Tight (مسافات سالبة بين الحروف).|0
+5|Sora|800|Qatar2022 Arabic|0|Alexandria|100|50|DR. SMILE STYLE|زراعة الأسنان|IMPLANT|خصم 50% على أول زرعة|زراعة وتقويم · عروض خصم · قبل وبعد|حملة Dr.Smile على بيهانس: كحلي غامق ونيون سماوي، وعربي تقيل بكشيدة طويلة + إنجليزي جيومتريك تقيل كابيتال. قطر 2022 عربي تقيل وحروفه مفتوحة، وسورا بنفس الحدة.|الإنجليزي ضخم على الجنب، والعربي بلونين: أبيض للخدمة ونيون للكلمة المهمة.|0
+5|Fredoka|700|Omnes Arabic|0|Baloo Bhaijaan 2|100|50|KIDS DENTAL|سنانك بتضحك|Brave Smile!|كشف أطفال بهدية لكل بطل|أسنان أطفال · تطعيمات · مدارس|أومنس عربي تقيل وأطرافه مدوّرة فبيطمّن الطفل والأم، وفريدوكا إنجليزي مدوّر بنفس الطراوة. الحواف المدوّرة = «مش هيوجع».|كبّر الإنجليزي جوه شكل فقاعة، والعربي بسترووك أبيض تخين زي الستيكر.|0
+5|Zilla Slab|700|29LT Zarid Slab|0|Changa|70|100|MEDICAL CENTER|خبرة بتطمنك|28 YRS|كل التخصصات تحت سقف واحد|مستشفيات · مراكز طبية · تقارير سنوية|زريد سلاب عربي «مقعّد» على قواعد زي المباني، فبيدّي إحساس مؤسسة ثابتة وخبرة. وزيلا سلاب إنجليزي بنفس القواعد. التوليفة دي بتقول «ثقة» بصوت هادي.|الرقم (سنين الخبرة) هو البطل، والعربي تحته بلون كحلي.|0
+5|Nunito|900|Tajawal|1||100|50|PHARMACY|اسأل الصيدلي|Ask Us!|استشارة مجانية 24 ساعة|صيدليات · منتجات صحية · ريلز توعية|تجوال بلاك مجاني وواضح جدًا حتى في الأحجام الصغيرة، ونونيتو بلاك مدوّر وودود. الصيدلية محتاجة «قريب منك» مش «رسمي».|كرّر الإنجليزي في شريط مايل، والعربي فوقه بأبيض صريح.|-5
+5|Saira Condensed|800|Estedad|1||100|50|PHYSIO & SPORTS|ارجع أقوى|COMEBACK|برامج علاج طبيعي للرياضيين|علاج طبيعي · طب رياضي · جيم|استعداد بلاك (مجاني) عربي حاد وقوي، وسايرا كوندنسد بروح أرقام الملاعب. العلاج الطبيعي هنا بيتكلم بلغة الرياضة مش لغة المستشفى.|الإنجليزي طويل على جنب التصميم، والعربي قصير وتقيل.|0
+5|Caprasimo|400|Almarai|1||100|50|NUTRITION CLINIC|أكل صح|Eat Well|نظام غذائي على مقاسك|تغذية · دايت · منتجات صحية|المراعي خط سعودي مجاني نضيف ومتوازن، وكابراسيمو سريف منفوخ وطري زي الأكل الصحي اللذيذ. التغذية مش لازم تبان «دوا».|الإنجليزي بالبرتقالي ومايل تحت العربي، وخلفية خضرا فاتحة.|-4
+5|Martian Mono|700|Jali Arabic|0|IBM Plex Sans Arabic|100|50|LAB RESULTS|نتيجتك أونلاين|LAB_24H|تحاليل شاملة ونتيجة في نفس اليوم|معامل تحاليل · أشعة · تطبيقات صحية|جلي عربي تقيل وحديث ومقروء جدًا، ومارشن مونو إنجليزي بروح شاشات الأجهزة والنتايج. توليفة «معمل دقيق».|اكتب الأرقام والأكواد بالمونو، والعربي للخدمة بس.|0
+5|Libre Caslon Display|400|Tanseek Modern Pro Arabic|0|Alexandria|100|50|DERMA CLINIC|بشرتك تستاهل|Pure Skin|جلسات نضارة وتقشير|جلدية وتجميل · ليزر · سبا طبي|تنسيق مودرن عربي رفيع ونضيف، وليبر كاسلون ديسبلاي سريف رقيق بتباين عالي. عيادات الجلدية والتجميل بتبيع «رقي» مش «علاج».|ألوان نود ومساحة فاضية كتير، والإنجليزي إيطاليك صغير.|0|400
+6|Dela Gothic One|400|Hacen Extender X-Slant|0|Lalezar|70|100|FLASH SALE|خصم مجنون|70% OFF|لمدة 48 ساعة بس|فلاش سيل · الجمعة البيضا · عروض|حسن إكستندر المايل بيدّي إحساس سرعة وإلحاح، وديلا جوثيك تقيلة جدًا للأرقام. الاتنين «بيجروا».|الرقم أكبر من العنوان بمرتين، والعنوان مايل في نفس اتجاه القراءة.|-4
+6|Oswald|700|Hacen Promoter|0|Lalezar|100|50|MEGA DEAL|اشتري 1 وخد 1|BUY 1 GET 1|على كل المنتجات المختارة|عروض سوبرماركت · متاجر|حسن بروموتر اسمه يقولك: معمول للإعلانات والعروض. وأوزوالد كوندنسد بيملا العرض من غير ما يزحم.|كرّر الإنجليزي في شريط متحرك (Marquee) ورا العنوان.|0
+6|Archivo Black|400|Abdo Master|0|Lalezar|100|50|CLEARANCE|تصفية نهائية|LAST CALL|أسعار تبدأ من 99 جنيه|تصفية · محلات · برنتات|عبده ماستر تقيل ومتماسك ومشهور في الإعلانات المصرية، وأركايفو بلاك كتلة سودا قوية. صوت عالي من غير فوضى.|أسود على أصفر وأحمر للسعر بس.|0
+6|Rubik Mono One|400|Mawzoon|0|Kufam|100|50|WEEKEND ONLY|عرض الويكند|WEEKEND|الجمعة والسبت بس|عروض محدودة · مطاعم · تطبيقات|موزون خط عريض بخط أفقي تحت الحروف زي الشريطة، وروبيك مونو ون عريض ومربع. الاتنين «بلوك» قوي.|استخدم الإنجليزي كإطار أو شريط حوالين العربي.|0
+6|Racing Sans One|400|TROX|0|Lalezar|100|50|FAST DELIVERY|توصيل طيارة|Zoom!|طلبك عندك في 20 دقيقة|ديليفري · تطبيقات · شحن سريع|تروكس مايل وبامتدادات سريعة، وريسنج سانس معمول للسرعة. الاتنين بيتحركوا لقدّام.|زوّد خطوط سرعة (Speed lines) ورا العنوان في نفس اتجاه الميل.|-6
+6|Bungee|400|LAXR|0|Lalezar|70|100|GRAND OPENING|افتتاح كبير|OPEN!|هدايا لأول 100 عميل|افتتاح · لافتات · إيفنتات|لاكسر عريض مايل وتقيل جدًا، وبانجي معمول للافتات الشوارع. سوا بيعملوا «يافطة» مستحيل تتعدّى.|استخدم الإنجليزي بلونين (Bungee بيتعمل طبقات)، والعربي لون واحد.|0
+6|Luckiest Guy|400|Jenine|0|Marhey|100|50|GIVEAWAY|مسابقة الأسبوع|WIN IT!|اعمل منشن لصاحبك|مسابقات · جيف أواي · بيدجات شبابية|جنين تقيل وفيه حيوية الخط اليدوي، ولاكيست جاي كرتوني ومرح. الاتنين بيقولوا «هيييه».|حط الإنجليزي جوه شكل نجمة أو انفجار (Burst).|-5
+6|Gasoek One|400|AA-TYPO|0|Lalezar|100|50|NEW COLLECTION|الكوليكشن الجديد|DROP 02|متاح أونلاين بس|ستريت وير · دروبس · متاجر أونلاين|AA تايبو خط عريض تقيل مضغوط ومناسب للعناوين الكبيرة، وجاسوك ون تقيل جدًا وعصري. توليفة «ستريت وير».|اكتب الإنجليزي أكبر من العربي هنا: هو «اسم الدروب».|0
+6|Big Shoulders Display|900|Zanjabeel|0|Lalezar|70|100|RAMADAN OFFERS|عروض رمضان|Big Deals|كل يوم عرض جديد|عروض موسمية · رمضان · سوبرماركت|زنجبيل عربي تقيل ونضيف بأوزان كتير، وبيج شولدرز كوندنسد طويل. التباين في العرض بيعمل إيقاع حلو.|استخدم بيج شولدرز للأرقام والتواريخ، والعربي للعنوان.|0
+6|Tanker|400|Tarkeeba Filled|0|Kufam|100|50|BLACK FRIDAY|الجمعة البيضا|WHITE FRIDAY|خصومات لحد 80%|الجمعة البيضا · إلكترونيات · متاجر|تركيبة خط كوفي مقطّع بزوايا حادة وشخصية قوية، وتانكر تقيل ومضغوط بنفس الحدة. الاتنين «صدمة بصرية».|أبيض وأسود بس مع لون واحد للأرقام.|0
+7|Syncopate|400|Bahij Insan|0|Alexandria|100|50|SPRING / SUMMER 27|أناقة هادية|ESSENTIALS|الكوليكشن الجديد|ملابس · لوك بوك · متاجر|بهيج إنسان ثين رفيع جدًا وهادي، وسينكوبيت عريض وبكابيتال بس. التناقض بين الرفيع والعريض هو سر الشياكة.|Letter-spacing واسع جدًا للإنجليزي، والعربي حجمه كبير عشان الرفيع يبان.|0|300
+7|Instrument Serif|400|Lyon Arabic Slanted Display|0|Thmanyah Serif Display|100|50|EDITORIAL|سهرة لا تنسى|Soirée|فساتين سهرة 2027|فساتين · مجلات · حملات|ليون المايل سريف عربي بروح المجلات العالمية، وإنسترومنت سريف إيطاليك ناعم. ده لوك «فوج» بالظبط.|استخدم الإيطاليك للاتنين، وحط الإنجليزي جنب العربي مش تحته.|0|500
+7|Allura|400|Hacen Vanilla|0|Alexandria|100|50|SKINCARE|بشرة بتلمع|Glow|سيروم فيتامين سي|سكين كير · عطور · صالونات|حسن فانيلا خط رفيع وناعم، وألورا سكريبت أنثوي بخط ممدود. الاتنين «همس» مش «صريخ».|السكريبت الإنجليزي كبير وشفاف شوية ورا العربي.|0|300
+7|Poiret One|400|Philosoph Arabic|0|Reem Kufi|100|50|ART DECO|فن راقي|Maison|مجوهرات بتصميم حصري|مجوهرات · ساعات · دعوات|فيلوسوف خط هندسي رفيع، وبواريه ون آرت ديكو بنفس الخطوط الرفيعة الهندسية. لوك العشرينات الفخم.|حط إطار رفيع ذهبي حوالين الكلام، والإنجليزي كابيتال.|0|400
+7|Gilda Display|400|Luxury|0|Reem Kufi|100|50|HAUTE COUTURE|تفصيل على مقاسك|Couture|خياطة يدوية بالكامل|أتيليه · هوت كوتور · عرايس|لاكشري اسمه كفاية: خط رفيع جدًا وطويل، وجيلدا ديسبلاي سريف رقيق. التوليفة دي للبراندات الراقية جدًا.|استخدم أسود على أبيض بس، والصورة هي اللي تلوّن.|0|400
+7|Pinyon Script|400|Rona Typeface|0|Aref Ruqaa|100|50|BRIDAL|ليلة العمر|Forever|فساتين زفاف 2027|زفاف · دعوات · فوتوغرافي|رونا خط عربي فيه انحناءات ناعمة، وبينيون سكريبت كلاسيكي زي دعوات الفرح. التوليفة دي رومانسية.|السكريبت كبير وبلون نود، والعربي أصغر وفوقه.|0|400
+7|Sacramento|400|Wahaj|0|El Messiri|100|50|PERFUME|ريحة تفضل|Oud Noir|عطر شرقي بلمسة عصرية|عطور · بخور وعود · هدايا|وهج خط رفيع بانحناءات راقية، وساكرامنتو سكريبت مونولاين رفيع. الاتنين بيتحركوا زي الدخان.|خلي الإنجليزي يتداخل مع العربي في نقطة واحدة بس.|0|400
+7|Six Caps|400|Elain|0|Beiruti|100|50|FW 2027|طويلة وواثقة|RUNWAY|أسبوع الموضة|موضة · رانواي · بوسترات|إيلين كوندنسد طويل جدًا، وسيكس كابس أطول. الخطوط الطويلة دي زي عارضات الأزياء: ممشوقة.|كبّر الإنجليزي لارتفاع التصميم كله، والعربي جنبه.|0
+7|Monsieur La Doulaise|400|Decora Arabic|0|Reem Kufi|100|50|BEAUTY SALON|اهتمي بنفسك|Self Love|باكدج عناية كاملة|صالونات · سبا · بيوتي|ديكورا خط عريض زخرفي ناعم، ومسيو لا دولاز سكريبت فخم بزخارف. التوليفة «مدلّلة».|استخدمها لعنوان قصير جدًا، والباقي بخط سانس بسيط.|0|400
+7|DM Serif Display|400|GE Thameen|0|Amiri|100|50|GOLD COLLECTION|دهب يليق بيكي|Golden|عيار 21 بتصميمات جديدة|دهب · مجوهرات · هدايا فاخرة|ثمين مايل وفيه روح الخط العربي الكلاسيكي، ودي إم سريف ديسبلاي تقيل وناعم. الاتنين «ذهب».|ذهبي على أسود، وماتحطش أكتر من سطرين.|0|400
+8|Silkscreen|700|Kufigraph|0|Handjet|100|50|LEVEL UP|العب واكسب|GAME ON|بطولة أونلاين كل جمعة|جيمنج · إي سبورتس · ريترو|كوفيجراف كوفي مربع زي البكسل، وسيلك سكرين بكسل فونت. الاتنين من عالم ألعاب الأتاري والريترو.|استخدم ألوان نيون على خلفية سودا، وماتنعّمش الحواف.|0
+8|Orbitron|800|VEXA|0|Handjet|100|50|FUTURE MOBILITY|المستقبل بيتحرك|EV-01|عربية كهربا بالكامل|سيارات كهربا · تكنولوجيا · إطلاق|فيكسا خط عربي مستقبلي بزوايا مقصوصة، وأوربيترون معمول للخيال العلمي. توليفة «سنة 2050».|زوّد Glow نيون خفيف حوالين الإنجليزي.|0
+8|Audiowide|400|TIDO|0|Kufam|70|100|5G NETWORK|سرعة مالهاش حدود|Ultra 5G|باقات جديدة للشباب|اتصالات · إنترنت · باقات|تيدو خط عربي عريض ومدوّر الأطراف بروح تقنية، وأوديو وايد عريض ومستقبلي. الاتنين «شبكة سريعة».|كبّر G5 وخليه بتدرّج لوني (Gradient).|0
+8|Space Mono|700|Kawkab Mono|0|IBM Plex Sans Arabic|100|50|DEV CONF|الكود بيتكلم|</hello>|مؤتمر المطورين العرب|برمجة · هاكاثون · تيك ستارت أب|كوكب مونو خط عربي «مونو سبيس» نادر: كل حرف بنفس العرض زي الكود، وسبيس مونو بنفس الفكرة. توليفة المبرمجين.|اكتب الكلام جوه تيرمينال أو محرر أكواد.|0
+8|Michroma|400|Hacen Digital Arabia XL|0|Kufam|100|50|SMART CITY|مدن ذكية|NEXT CITY|بنية تحتية رقمية|مدن ذكية · حكومة رقمية · بنية تحتية|حسن ديجيتال أرابيا عريض ورقمي، وميكروما عريض وهندسي. الاتنين «واجهات ذكية».|استخدم خطوط شبكة (Grid) رفيعة ورا الكلام.|0
+8|Teko|600|Lava Arabic|0|Beiruti|70|100|MATCH DAY|يوم الماتش|3 - 1|الدوري · الجولة 24|رياضة · نتايج ماتشات · أندية|لافا كوندنسد ورياضي، وتيكو كوندنسد ممتاز للأرقام. الاتنين معمولين لشاشات الملاعب.|النتيجة بأكبر حجم، وأسماء الفرق بالعربي.|0
+8|Exo 2|800|VLAX|0|Handjet|100|50|PRO GAMER|جهّز سيتابك|RTX ZONE|كمبيوترات جيمنج مجمّعة|هاردوير جيمنج · إكسسوارات|فلاكس عريض وفيه زوايا حادة، وإكسو 2 تقني وقوي. لوك محلات الهاردوير والجيمنج.|اكتب الإنجليزي مايل ومعاه أشكال أسهم وزوايا.|-5
+8|Bebas Neue|400|Bebas AR|0|Beiruti|100|50|TRAINING CAMP|تمرين بلا أعذار|NO EXCUSES|اشتراك 3 شهور + شهر هدية|جيم · رياضة · تحفيز|بيباس عربي اتعمل عشان يمشي مع بيباس نيو الإنجليزي الأشهر في العالم. نفس الطول ونفس الإيقاع.|كابيتال طويل للإنجليزي، والعربي بنفس الارتفاع بالظبط.|0
+8|Handjet|800|Handjet|1||100|50|PIXEL WORLD|عالم البكسل|PIXEL|معرض الفن الرقمي|فن رقمي · NFT · جيمنج|هاندجيت خط مجاني بيدعم العربي والإنجليزي بنفس الأسلوب: حروف مبنية من مربعات زي البكسل. التجانس هنا 100%.|استخدم نفس الخط بوزنين مختلفين بدل ما تجيب خط تاني.|0
+8|Bangers|400|Black Clover Arabic|0|Lalezar|100|50|ANIME FEST|مهرجان الأنمي|KA-BOOM!|كوسبلاي ومسابقات وجوايز|أنمي · كوميكس · فعاليات شباب|بلاك كلوفر عربي مستوحى من عناوين الأنمي، وبانجرز خط الكوميكس الأشهر. الاتنين «أكشن».|حط الإنجليزي جوه انفجار كوميكس، والعربي بسترووك أسود تخين.|-6
+9|Bricolage Grotesque|800|Changa|1||45|100|MARKET REPORT 2027|نمو التجارة الإلكترونية|+68%|ارتفاع مستمر في الطلب أونلاين|تقارير · كاروسيل أرقام · لينكدإن|تشانجا خط مجاني أرقامه عريضة ومربعة، وبريكولاج جروتسك فيه كاراكتر عصري بأوزان كتير. الرقم بيبان «مصمم» مش مكتوب وخلاص.|الرقم 100% بالإنجليزي، والعنوان العربي 40% منه فوق أو تحت.|0
+9|Rubik|800|Rubik|1||50|100|USERS GROWTH|مستخدمين جدد كل شهر|2.4M|يناير 40% · مارس 66% · مايو 91%|داشبورد · تطبيقات · سوشيال|روبيك عيلة واحدة بالعربي والإنجليزي بنفس الزوايا المدوّرة الخفيفة. ده أسهل تجانس للإنفوجرافيك الكبير.|نفس العيلة: فرّق بالوزن (ExtraBold للأرقام وRegular للشرح).|0
+9|IBM Plex Mono|600|IBM Plex Sans Arabic|1||50|100|SYSTEM STATUS|وقت تشغيل الخوادم|99.98%|متاح على مدار 24 ساعة|تقارير تقنية · B2B Tech · جداول|بليكس عربي والبليكس مونو من نفس العيلة: النص العربي واضح جدًا والأرقام مونو متساوية زي الجداول. تقني وموثوق.|الأرقام والنسب بالمونو، والعناوين بالعربي بولد.|0
+9|Libre Bodoni|700|Thmanyah Serif Display|1||100|60|EDITORIAL DATA|مملكة تصنع المستقبل|2030|سياحة 92% · استثمار 61% · وظائف 38%|تقارير رؤية · يوم وطني · محتوى تحريري|ثمانية سيريف ديسبلاي (مجاني) بيدّي الإنفوجرافيك روح «تقرير صحفي» فخم، وليبر بودوني أرقامه بتباين عالي وشكلها «مطبوع».|العنوان العربي بالسريف التقيل، والأرقام الكبيرة بالبودوني، والشرح الصغير بثمانية سانس.|0
+9|Schibsted Grotesk|800|Thmanyah Sans|1||35|100|KEY NUMBERS|إنجازات استثنائية|+37M|سياح 100% · مستثمرين 58% · وظائف 31%|أرقام وإنجازات · كاروسيل · تقارير سنوية|ثمانية سانس بلاك (مجاني) أرقامه وحروفه تقيلة ومريحة، وشيبستد جروتسك خط صحفي قوي بيخلّي الرقم «خبر».|الرقم بالإنجليزي 100%، والعنوان العربي 35% فوقه، وكل الشرح بثمانية سانس ريجولار.|0
+9|Barlow Condensed|700|Swissra|0|Cairo|50|100|TIMELINE|رحلة البراند|2015 → 2027|التأسيس · التوسع · الريادة|تايم لاين · بروفايل شركة · تاريخ البراند|سويسرا عربي سانس قوي ومريح في القراءة، وبارلو كوندنسد بيوفّر مساحة للتواريخ والأرقام الطويلة.|التواريخ بالكوندنسد عشان تاخد مساحة أقل في التايم لاين.|0
+9|Archivo Narrow|700|Teshrin AR+LT|0|Cairo|50|100|BUDGET SPLIT|الميزانية رايحة فين؟|$1.2M|إعلانات 45% · محتوى 30% · فعاليات 25%|ميزانيات · تقارير مالية · صحافة|تشرين عربي تقيل وواضح وفيه طابع صحفي، وأركايفو ناروو مضغوط ومنظم. توليفة «تقارير الجرايد».|كل تصنيف بلون درجة من نفس اللون بدل ألوان كتير.|0
+9|Funnel Display|800|Cairo|1||45|100|DID YOU KNOW?|مصر بتشرب شاي كل يوم|80M|كوب شاي يوميًا في مصر|هل تعلم · محتوى تعليمي · كاروسيل|القاهرة خط مجاني أرقامه وحروفه متوازنة جدًا، وفانل ديسبلاي جديد وفيه شخصية مرحة. مثالي لـ «هل تعلم؟».|الرقم ضخم وباقي التفاصيل صغيرة جدًا: التباين في الحجم هو اللي بيشد.|0
+9|DM Mono|500|URW DIN Arabic|0|Changa|50|100|LIVE DATA|حركة الطيران اليوم|1,284|رحلة جوية في الأجواء الآن|داشبورد مطارات ونقل · شاشات بيانات|DIN عربي خط اللافتات والمطارات، ودي إم مونو بأرقام متساوية العرض زي الشاشات. شكل «لوحة بيانات» حقيقية.|استخدم المونو لأي رقم بيتغير (عدّاد، توقيت، سعر).|0
+9|Gabarito|800|Matin|0|Lalezar|50|100|TV DAY|من البدايات للريادة|60 YRS|1965 · 1996 · 2026|أيام عالمية · تايم لاين · سوشيال|عنوان «التلفزيون السعودي» في المشروع اللي بعته مولّد بالذكاء الاصطناعي، فطابقته على المكتبة: أقرب خط حقيقي ليه ماتن بلاك (تقيل ومدوّر). وجابارتو إنجليزي مدوّر بنفس الطراوة للأرقام.|استخدم بلوكات مربعة (بكسل) بلون فاتح حوالين العنوان زي المرجع.|0
+9|Anybody|900|Kufyan Arabic|0|Kufam|50|100|TOP CATEGORIES|الأكثر مبيعًا|TOP 3|ملابس 90% · أجهزة 74% · ديكور 58%|ترتيب وتصنيفات · متاجر · ترندات|كوفيان كوفي حديث بزوايا حادة وشخصية قوية، وأنيبودي خط بعرض متغير تقدر تمطّه أو تضغطه. توليفة جريئة للترندات.|استخدم عرض Anybody الواسع للعنوان الإنجليزي والضيق للأرقام الصغيرة.|0
+`;
+
+const PAIRS=(()=>{
+  const cnt={};
+  return RAW.trim().split('\n').map(l=>{
+    const f=l.split('|');
+    const d=+f[0];cnt[d]=(cnt[d]||0)+1;
+    return {id:DOMAINS[d].k+'-'+cnt[d],d,n:cnt[d],en:f[1],enW:+f[2],ar:f[3],free:f[4]==='1',alt:f[5]||'',arP:+f[6],enP:+f[7],
+      kick:f[8],h:f[9],e:f[10],sub:f[11],use:f[12],why:f[13],tip:f[14],rot:+(f[15]||0),arW:+(f[16]||700)};
+  });
+})();
+
+const FONTSHARE={'Clash Display':'clash-display','Satoshi':'satoshi','Clash Grotesk':'clash-grotesk','General Sans':'general-sans','Boska':'boska','Panchang':'panchang','Tanker':'tanker'};
+const NOT_WEB=new Set(['Thmanyah Sans','Thmanyah Serif Display','Ithra','Estedad','Ping LT','Ping AR + LT']);
+const GF_AR=new Set(['Lalezar','Marhey','Beiruti','Kufam','Aref Ruqaa','Blaka','Katibeh','Gulzar','Cairo Play','Baloo Bhaijaan 2','Alexandria','Readex Pro','Tajawal','Almarai','Changa','Rubik','IBM Plex Sans Arabic','Handjet','Cairo','Amiri','El Messiri','Reem Kufi','Noto Sans Arabic','Noto Kufi Arabic','Scheherazade New','Lemonada']);
+const SINGLE_W=new Set(['Lalezar','Blaka','Katibeh','Gulzar']);
+const WEB_FALLBACK={'Thmanyah Serif Display':'Amiri','Thmanyah Sans':'IBM Plex Sans Arabic','Ithra':'Alexandria','Estedad':'Cairo','Ping LT':'Inter','Ping AR + LT':'Readex Pro'};
+const NO_WEB_AR=new Set(PAIRS.flatMap(p=>[p.ar,p.alt]).filter(n=>n&&!GF_AR.has(n)));
+const SAFE_BODY={ar:['IBM Plex Sans Arabic','Tajawal','Cairo','Almarai','Readex Pro','Alexandria','Changa'],en:['Inter','Plus Jakarta Sans','Montserrat','Poppins','Nunito','Outfit']};
+
+const RULES101=[
+ ['تباين مش تعارض','اختار خطين مختلفين في حاجة واحدة واضحة (الوزن أو الستايل أو العرض)، ومتشابهين في الباقي.'],
+ ['واحد نجم وواحد مساعد','خط واحد بس هو اللي «يتكلم بصوت عالي». التاني بيخدمه.'],
+ ['ارتفاع الحروف متقارب','الحروف الصغيرة في الإنجليزي (x-height) لازم تقرب من «سنّة» الحرف العربي عشان يبانوا متساويين.'],
+ ['نفس الإحساس','مدوّر مع مدوّر، وحاد مع حاد، وتراثي مع كلاسيكي. الروح أهم من الشكل.'],
+ ['خطين كفاية','عربي وإنجليزي للعناوين، وخط بسيط للنص لو محتاج. أكتر من كده = فوضى.'],
+ ['الحجم بيعمل الهيراركي','لو الخطين قريبين من بعض، فرّق بينهم بالحجم (100% و50%) أو اللون.']
+];
+const LIC101=[
+ 'كل الخطوط الإنجليزي في الملف مجانية (Google Fonts أو Fontshare) ومسموح تجاريًا.',
+ 'العربي فيه مجاني وفيه تجاري. اللي عليه «تجاري» اشترِ رخصته قبل شغل العميل.',
+ 'مش متأكد؟ استخدم «البديل المجاني» اللي تحت كل توليفة.',
+ 'رخصة الطباعة غير رخصة الويب والتطبيقات والفيديو. اقرأ الرخصة حسب شغلك.',
+ 'القاعدة الذهبية: ابدأ بالمجاني في الاسكتشات، ولما العميل يعتمد اشترِ الرخصة باسمه قبل التسليم.'
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const normName=s=>String(s).toLowerCase().replace(/[\s_\-+]+/g,'');
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- الحالة ---------- */
+let S={dom:0,pid:PAIRS[0].id,pal:0,customPal:null,fmt:'fmt-45',dir:'rtl',ov:{},edits:null,vis:{kick:1,e:1,sub:1,cta:1},autoFit:true,freeOnly:false,ownOnly:false,q:'',body:'IBM Plex Sans Arabic'};
+let favs=[],mine=[],device=[];
+try{const t=JSON.parse(localStorage.getItem('fp2-state')||'null');if(t)Object.assign(S,{edits:t.edits||null,vis:t.vis||S.vis,dir:t.dir||'rtl',body:t.body||S.body,autoFit:t.autoFit!==false})}catch(e){}
+try{favs=JSON.parse(localStorage.getItem('fp2-favs'))||[]}catch(e){favs=[]}
+const saveState=()=>{try{localStorage.setItem('fp2-state',JSON.stringify({edits:S.edits,vis:S.vis,dir:S.dir,body:S.body,autoFit:S.autoFit}))}catch(e){}};
+const saveFavs=()=>{try{localStorage.setItem('fp2-favs',JSON.stringify(favs))}catch(e){}};
+
+const getPair=()=>PAIRS.find(p=>p.id===S.pid)||PAIRS[0];
+const dom=()=>DOMAINS[getPair().d];
+const pal=()=>S.customPal||dom().pals[S.pal]||dom().pals[0];
+const defSize=()=>({'fmt-45':64,'fmt-11':60,'fmt-916':56,'fmt-land':52}[S.fmt]||60);
+
+/* ---------- الخطوط: مطابقة موحدة (دقيقة + مرنة) ---------- */
+function findMine(n){
+  const k=normName(n);if(!k)return null;
+  return mine.find(f=>normName(f.name)===k)||mine.find(f=>{const a=normName(f.name);return f.data&&a.length>3&&(a.includes(k)||k.includes(a))})||null;
+}
+const fuzzyKey=s=>String(s||'').toLowerCase().replace(/\b(arabic|regular|bold|black|heavy|medium|light|thin|semibold|extrabold|pro|lt|ar|display|webfont|std|ot|tt)\b/g,'').replace(/[\s_\-+\.]+/g,'');
+function devMatch(n){
+  const k=normName(n),fk=fuzzyKey(n);
+  if(!k||!device.length)return '';
+  return device.find(x=>normName(x)===k)
+    ||device.find(x=>{const a=normName(x);if(k.length<4||!a.startsWith(k))return false;return /^(regular|bold|black|medium|light|heavy|semibold|extrabold|thin|arabic|ar)*$/.test(a.slice(k.length))})
+    ||device.find(x=>fk&&fk.length>2&&fuzzyKey(x)===fk)
+    ||'';
+}
+const cssName=n=>{const m=findMine(n);return String((m?m.css:(devMatch(n)||n))||'sans-serif').replace(/['"\\]/g,'')};
+const cx=document.createElement('canvas').getContext('2d'),presCache={};
+function fontPresent(n){
+  if(n in presCache)return presCache[n];
+  if(devMatch(n))return presCache[n]=true;
+  const s=['أبجد هوز حطي كلمن','Hamburgefonstiv 0123'];
+  const w=(f,t)=>{cx.font='40px '+f;return cx.measureText(t).width};
+  return presCache[n]=s.some(t=>['monospace','serif'].some(b=>Math.abs(w(`"${n.replace(/["\\]/g,'')}",${b}`,t)-w(b,t))>.5));
+}
+const loaded=new Set();
+function loadFont(name,w){
+  if(!name||findMine(name)||NOT_WEB.has(name)||NO_WEB_AR.has(name)||device.includes(name))return;
+  const key=name+'@'+w;if(loaded.has(key))return;loaded.add(key);
+  const l=document.createElement('link');l.rel='stylesheet';
+  if(FONTSHARE[name]){l.href=`https://api.fontshare.com/v2/css?f[]=${FONTSHARE[name]}@${w}&display=swap`}
+  else{
+    const fam=encodeURIComponent(name).replace(/%20/g,'+');
+    const ws=[...new Set([400,w,700])].sort((a,b)=>a-b);
+    const urls=[`family=${fam}:wght@${ws.join(';')}`,`family=${fam}:wght@${w}`,`family=${fam}`].map(u=>`https://fonts.googleapis.com/css2?${u}&display=swap`);
+    let i=0;l.href=urls[0];l.onerror=()=>{if(++i<urls.length)l.href=urls[i]};
+  }
+  document.head.append(l);
+}
+function expand(n){const o=[cssName(n)];if(WEB_FALLBACK[n])o.push(...expand(WEB_FALLBACK[n]));return o}
+function arNames(name,p){
+  const o=expand(name);
+  if(name===p.ar&&!p.free&&p.alt)o.push(...expand(p.alt));
+  return [...new Set(o)];
+}
+function enNames(name){
+  const o=expand(name);o.push('Inter');return [...new Set(o)];
+}
+function famCss(list,w){list.forEach(n=>loadFont(n,w));return list.map(x=>`'${x}'`).join(',')+',sans-serif'}
+
+/* ---------- محرك التعرف على نوعية خطوط الجهاز وتوليد Pairs ذكية ---------- */
+const _fcCtx = document.createElement('canvas').getContext('2d');
+let SMART_POOL = { ar: [], en: [], ready: false };
+
+const DESIGN_RULES = {
+  food: { ar: ['display', 'handwritten', 'modern_ar'], en: ['handwritten', 'display'], body: ['sans', 'modern_ar'], rot: -6, arP: 100, enP: 50, arW: 800, enW: 700 },
+  real: { ar: ['classic_ar', 'serif', 'modern_ar', 'kufi'], en: ['serif', 'sans'], body: ['sans', 'modern_ar'], rot: 0, arP: 100, enP: 45, arW: 600, enW: 400 },
+  tour: { ar: ['classic_ar', 'kufi', 'handwritten'], en: ['handwritten', 'serif', 'display'], body: ['sans', 'modern_ar'], rot: -4, arP: 100, enP: 50, arW: 700, enW: 400 },
+  prod: { ar: ['modern_ar', 'display', 'kufi', 'sans'], en: ['sans', 'display'], body: ['sans', 'modern_ar'], rot: 0, arP: 90, enP: 65, arW: 800, enW: 800 },
+  corp: { ar: ['modern_ar', 'sans'], en: ['sans', 'serif', 'mono'], body: ['sans', 'modern_ar'], rot: 0, arP: 90, enP: 60, arW: 700, enW: 600 },
+  med:  { ar: ['modern_ar', 'sans'], en: ['handwritten', 'sans'], body: ['sans', 'modern_ar'], rot: 0, arP: 100, enP: 45, arW: 700, enW: 400 },
+  sale: { ar: ['display', 'modern_ar'], en: ['display', 'sans'], body: ['sans', 'modern_ar'], rot: -4, arP: 75, enP: 100, arW: 900, enW: 900 },
+  fash: { ar: ['classic_ar', 'handwritten', 'serif'], en: ['handwritten', 'serif'], body: ['sans', 'modern_ar'], rot: 0, arP: 100, enP: 50, arW: 400, enW: 400 },
+  tech: { ar: ['kufi', 'mono', 'display'], en: ['mono', 'display', 'sans'], body: ['mono', 'sans'], rot: 0, arP: 85, enP: 75, arW: 800, enW: 700 },
+  info: { ar: ['modern_ar', 'sans', 'kufi'], en: ['mono', 'display', 'sans'], body: ['sans', 'modern_ar'], rot: 0, arP: 50, enP: 100, arW: 700, enW: 800 }
+};
+
+const devW={};
+const WMAP=[[/thin|hairline/i,100],[/extra\s*light|ultra\s*light/i,200],[/light/i,300],[/semi\s*bold|demi/i,600],[/extra\s*bold|ultra\s*bold|heavy/i,800],[/black|ultra/i,900],[/medium/i,500],[/bold/i,700]];
+const styleW=st=>{for(const [r,w] of WMAP)if(r.test(st))return w;return 400};
+function nearW(name,w){const a=devW[name];if(!a||!a.size)return w;return [...a].reduce((b,x)=>Math.abs(x-w)<Math.abs(b-w)?x:b)}
+
+const capCache={};
+const KNOWN_AR=/arabic|naskh|kufi|^(segoe ui|segoe ui variable|tahoma|arial|times new roman|sakkal majalla|andalus|aldhabi|dubai|urdu typesetting|geeza pro|al bayan|baghdad|damascus|diwan.*|farah|farisi|mishafi|nadeem|muna|sana|al nile|courier new|dejavu sans|dejavu serif|simplified arabic|traditional arabic)$/i;
+async function fontCaps(fd){
+  try{
+    const b=await fd.blob();
+    let dv=new DataView(await b.slice(0,16).arrayBuffer()),base=0;
+    if(dv.getUint32(0)===0x74746366){base=dv.getUint32(12)}            // TTC
+    dv=new DataView(await b.slice(base,base+12).arrayBuffer());
+    const nt=dv.getUint16(4);
+    const dir=new DataView(await b.slice(base+12,base+12+nt*16).arrayBuffer());
+    let off=0,len=0;
+    for(let i=0;i<nt;i++)if(dir.getUint32(i*16)===0x636d6170){off=dir.getUint32(i*16+8);len=dir.getUint32(i*16+12)}
+    if(!off)return null;
+    const c=new DataView(await b.slice(off,off+Math.min(len,1<<20)).arrayBuffer());
+    const n=c.getUint16(2);let best=null;
+    for(let i=0;i<n;i++){const pl=c.getUint16(4+i*8),en=c.getUint16(6+i*8),o=c.getUint32(8+i*8),f=c.getUint16(o);
+      if((pl===3&&(en===1||en===10))||pl===0){if(f===12||(f===4&&!(best&&best.f===12)))best={o,f}}}
+    if(!best)return null;
+    const has=cp=>{
+      const o=best.o;
+      if(best.f===12){const g=c.getUint32(o+12);for(let i=0;i<g;i++){const a=c.getUint32(o+16+i*12),e=c.getUint32(o+20+i*12);if(cp>=a&&cp<=e)return true}return false}
+      const sc=c.getUint16(o+6)/2,ends=o+14,starts=o+16+sc*2;
+      for(let i=0;i<sc;i++){if(cp<=c.getUint16(ends+i*2))return cp>=c.getUint16(starts+i*2)}
+      return false};
+    return {ar:has(0x627)&&has(0x645),lat:has(0x61)&&has(0x4d)};
+  }catch(e){return null}
+}
+async function probeCaps(list){
+  const seen={};list.forEach(f=>{if(!seen[f.family])seen[f.family]=f});
+  const names=Object.keys(seen).filter(n=>!(n in capCache));
+  for(let i=0;i<names.length;i+=25)
+    await Promise.all(names.slice(i,i+25).map(async n=>{const r=await fontCaps(seen[n]);if(r)capCache[n]=r}));
+}
+function detectTypeAndLang(name) {
+  const safe = `"${cssName(name)}"`;   // يدعم الخطوط المرفوعة (اسمها الداخلي مختلف)
+  const w = (txt, fam) => { _fcCtx.font = `40px ${fam}`; return _fcCtx.measureText(txt).width; };
+  const has = t => ['monospace', 'serif', 'sans-serif'].some(fb => Math.abs(w(t, `${safe},${fb}`) - w(t, fb)) > 1.2);
+  const mf = findMine(name), cap = capCache[name];
+  const isAr = cap ? cap.ar : (mf ? true : KNOWN_AR.test(name) || GF_AR.has(name) || NO_WEB_AR.has(name));
+  const isLat = cap ? cap.lat : true;
+  const n = name.toLowerCase();
+  let type = 'sans';
+  if (/symbol|wingding|webding|emoji|icon|dingbat|ornament|marlett|hololens|mdl2|bismillah|border|floral|musical|braille/.test(n)) type = 'symbols';
+  else if (/mono|code|consolas|courier|terminal|kawkab|\bhack\b|fira code|jetbrains|inconsolata|digit|menlo|monaco/.test(n)) type = 'mono';
+  else if (/kufi|kufy|kufic|reem|blaka|zawi|qatar|kufam/.test(n)) type = 'kufi';
+  else if (/script|\bhand|brush|callig|signature|ruqaa|diwani|thuluth|nastaliq|vibes|allura|kaushan|marker|satisfy|lobster|pacifico|sacramento|pinyon|\bpen\b|\bink|arslan|nemad|wessam|comic|\bnote|chalk|bradley|zapfino|snell|papyrus|savoye/.test(n)) type = 'handwritten';
+  else if (isAr && /naskh|amiri|scheherazade|traditional|decotype|uthman|hafs|quran|classic|andalus|aldhabi|simplified|sakkal|majalla|lotus|yakout|badr|\bzar\b|mitra|nazanin/.test(n)) type = 'classic_ar';
+  else if (!/sans/.test(n) && /serif|garamond|bodoni|times|playfair|cinzel|prata|caslon|didot|georgia|baskerville|fraunces|palatino|cambria|constantia|rockwell/.test(n)) type = 'serif';
+  else if (/black|heavy|ultra|\bextra|\bbold|\bfat\b|display|poster|impact|lalezar|bebo|master|abdo|hacen|extender|promot|titan|bowlby|rammetto|bebas|oswald|anton|bungee|luckiest|marhey|chewy|fredoka|baloo|pixel|silkscreen|arcade|phosphate|copperplate/.test(n)) type = 'display';
+  else if (isAr && /arabic|\bar\b|cairo|tajawal|almarai|readex|alexandria|ibm|\bdin\b|bukra|somar|ghazal|thmanyah|changa|beiruti|\bge\b|29lt|\bdg\b|bahij|tanseek|avenir|janna|diodrum|omnes|cocon|dubai|segoe|tahoma/.test(n)) type = 'modern_ar';
+  else if (isLat) {
+    const wEn = w('MMMMWWWW0000', `${safe},sans-serif`), wRef = w('MMMMWWWW0000', 'sans-serif');
+    if (wEn > wRef * 1.16 || wEn < wRef * 0.80) type = 'display';
+    else if (isAr) type = 'modern_ar';
+  }
+  return { name, isAr, isLat, type };
+}
+
+function buildSmartPool() {
+  const all = [...new Set([...mine.map(f => f.name), ...device])].filter(Boolean);
+  const parsed = all.map(detectTypeAndLang).filter(f => f.type !== 'symbols' && (f.isAr || f.isLat));
+  SMART_POOL.ar = parsed.filter(f => f.isAr);
+  SMART_POOL.en = parsed.filter(f => f.isLat && !f.isAr);
+  SMART_POOL.enAll = parsed.filter(f => f.isLat);
+  SMART_POOL.ready = true;
+}
+
+/* ---------- القيم الفعّالة ---------- */
+function eff(p=getPair()){
+  const o=S.ov;
+  const arName=o.ar||p.ar,enName=o.en||p.en;
+  const arW=o.arW||(SINGLE_W.has(arName)?400:p.arW);
+  return {p,arName,enName,arP:o.arP??p.arP,enP:o.enP??p.enP,rot:o.rot??p.rot,enW:o.enW||p.enW,arW,size:o.size||defSize(),kls:o.kls??.4,ovGap:o.ovGap??22,enLs:o.enLs??0,bodyW:o.bodyW||500};
+}
+function texts(){
+  const p=getPair();
+  return S.edits||{kick:p.kick,h:p.h,e:p.e,sub:p.sub,cta:dom().cta};
+}
+function setText(k,v){
+  if(!S.edits)S.edits=Object.assign({},texts());
+  S.edits[k]=v;saveState();
+}
+
+/* ---------- البوستر ---------- */
+function renderPoster(){
+  const E=eff(),P=pal(),t=texts(),d=dom(),po=$('poster');
+  const arList=arNames(E.arName,E.p),enList=enNames(E.enName);
+  const arFam=famCss(arList,E.arW),enFam=famCss(enList,E.enW);
+  const bodyList=[...new Set([...expand(S.body),'IBM Plex Sans Arabic'])];
+  const bodyFam=famCss(bodyList,500);loadFont('Montserrat',600);
+  po.className=`lay-${d.lay} fmt-${S.fmt.replace('fmt-','')}`;
+  po.dir=S.dir;
+  po.style.background=P.bg;po.style.color=P.s;
+  po.style.setProperty('--p-e',P.e);po.style.setProperty('--p-bb',P.bb);po.style.setProperty('--p-bf',P.bf);
+  const arSize=E.size*E.arP/100,enSize=E.size*E.enP/100;
+  const arHero=E.arP>=E.enP;
+  const sizes=[12,arSize,enSize,cl(Math.round(E.size*.3),15,26),15];
+  po.dataset.sizes=JSON.stringify(sizes);
+  const vis=k=>S.vis[k]===0?'display:none;':'';
+  const gap=Math.round(Math.min(arSize,enSize)*(E.ovGap/100));
+  const rotCss=E.rot?`transform:rotate(${E.rot}deg);`:'';
+  po.innerHTML=`
+  <div class="p-kick" contenteditable data-k="kick" style="order:0;${vis('kick')}font-family:'Montserrat',${bodyFam};letter-spacing:${E.kls}em;color:${P.e}">${esc(t.kick)}</div>
+  <div class="p-ar" contenteditable data-k="h" dir="auto" style="order:${arHero?1:2};font-family:${arFam};font-weight:${E.arW};color:${P.h};${arHero?'':`margin-top:-${gap}px;`}">${esc(t.h)}</div>
+  <div class="p-en" contenteditable data-k="e" dir="auto" style="order:${arHero?2:1};${vis('e')}font-family:${enFam};font-weight:${E.enW};letter-spacing:${E.enLs}em;color:${P.e};${arHero?`margin-top:-${gap}px;`:''}${rotCss}" data-rot="${E.rot}">${esc(t.e)}</div>
+  <div class="p-div" style="order:3"></div>
+  <div class="p-sub" contenteditable data-k="sub" dir="auto" style="order:4;${vis('sub')}font-family:${bodyFam};font-weight:${E.bodyW};color:${P.s}">${esc(t.sub)}</div>
+  <div class="p-cta" contenteditable data-k="cta" dir="auto" style="order:5;${vis('cta')}font-family:${bodyFam}">${esc(t.cta)}</div>`;
+  fitText();checkContrast();
+}
+function fits(po,els){
+  const R=po.getBoundingClientRect(),s=getComputedStyle(po);
+  const bottom=R.bottom-parseFloat(s.paddingBottom)+1;
+  if([...po.children].some(c=>!c.matches('.z-overlay,.kv-layer')&&c.getBoundingClientRect().height&&c.getBoundingClientRect().bottom>bottom))return false;
+  return els.every(el=>el.scrollWidth<=el.clientWidth+1);
+}
+function fitText(){
+  const po=$('poster');if(!po.dataset.sizes)return;
+  const sz=JSON.parse(po.dataset.sizes),els=[...po.querySelectorAll('[data-k]')];
+  const idx={kick:0,h:1,e:2,sub:3,cta:4};
+  const set=h=>els.forEach(el=>{const i=idx[el.dataset.k];el.style.fontSize=(sz[i]*((i===1||i===2)?h:1)).toFixed(2)+'px'});
+  set(1);
+  if(!S.autoFit)return;
+  po.style.justifyContent='flex-start';
+  els.forEach(el=>el.style.overflowWrap='normal');
+  if(!fits(po,els)){
+    let lo=.3,hi=1;
+    for(let n=0;n<10;n++){const m=(lo+hi)/2;set(m);if(fits(po,els))lo=m;else hi=m}
+    set(lo);
+  }
+  els.forEach(el=>el.style.overflowWrap='');
+  po.style.justifyContent='';
+}
+let fitRaf=0;const fitSoon=()=>{cancelAnimationFrame(fitRaf);fitRaf=requestAnimationFrame(fitText)};
+
+function lum(hex){
+  const c=hex.replace('#','');const f=c.length===3?c.split('').map(x=>x+x).join(''):c;
+  const r=[0,2,4].map(i=>{const v=parseInt(f.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});
+  return .2126*r[0]+.7152*r[1]+.0722*r[2];
+}
+function checkContrast(){
+  const base=pal().bg;
+  const rgba=c=>(c.match(/[\d.]+/g)||[0,0,0,0]).map(Number);
+  const hex=a=>'#'+a.slice(0,3).map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+  const under=[1,3,5].map(i=>parseInt(base.slice(i,i+2),16));
+  const rs=[...$('poster').querySelectorAll('[data-k]')].filter(el=>el.style.display!=='none').map(el=>{
+    const s=getComputedStyle(el),b=rgba(s.backgroundColor),al=b.length>3?b[3]:1;
+    const bg=under.map((v,i)=>(b[i]||0)*al+v*(1-al));
+    const l1=lum(hex(rgba(s.color))),l2=lum(hex(bg));
+    return (Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05);
+  });
+  const ratio=rs.length?Math.min(...rs):21;
+  const dot=$('contrastPill').querySelector('.dot-c'),txt=$('contrastTxt');
+  const r=ratio.toFixed(1);
+  if(ratio>=7){dot.style.background='var(--ok)';txt.textContent=`تباين ممتاز (${r}:1)`}
+  else if(ratio>=4.5){dot.style.background='var(--ok)';txt.textContent=`تباين جيد جدًا (${r}:1)`}
+  else if(ratio>=3){dot.style.background='var(--warn)';txt.textContent=`تباين مقبول (${r}:1)`}
+  else{dot.style.background='var(--bad)';txt.textContent=`تباين ضعيف (${r}:1)`}
+}
+
+/* ---------- بطاقة معلومات التوليفة ---------- */
+function arStatus(E){
+  const p=E.p,n=E.arName;
+  const isPair=n===p.ar;
+  const free=isPair?p.free:(GF_AR.has(n)||NOT_WEB.has(n));
+  let badge,st='';
+  if(free){badge='<span class="badge ok">مجاني ✓</span>';
+    if(NOT_WEB.has(n))st=findMine(n)?'خطك المرفوع ✓':(fontPresent(n)?'مثبّت على جهازك ✓':`مجاني لكن مش على Google Fonts: نزّله وثبّته أو ارفعه. المعروض حاليًا: ${esc(WEB_FALLBACK[n]||'بديل')}.`);
+    else st='Google Fonts';
+  }else{
+    badge='<span class="badge cm">تجاري · راجع الرخصة</span>';
+    if(findMine(n))st='✓ بيستخدم الخط اللي رفعته';
+    else if(fontPresent(n))st=`✓ مثبّت على جهازك${devMatch(n)?` (${esc(devMatch(n))})`:''}`;
+    else if(isPair&&p.alt){
+      const shown=[p.alt,WEB_FALLBACK[p.alt]].find(x=>x&&(GF_AR.has(x)||findMine(x)));
+      st=`مش متاح أونلاين. المعروض حاليًا: ${esc(shown||p.alt)}`+(NOT_WEB.has(p.alt)?` (بديلك ${esc(p.alt)} مجاني لكن لازم تنزّله من موقعه وتثبّته)`:' (البديل المجاني)');
+    }else st='مش متاح أونلاين: ثبّته أو ارفعه';
+  }
+  return {badge,st};
+}
+function enLink(n){
+  if(FONTSHARE[n])return `https://www.fontshare.com/fonts/${FONTSHARE[n]}`;
+  if(NOT_WEB.has(n))return '';
+  return `https://fonts.google.com/specimen/${encodeURIComponent(n).replace(/%20/g,'+')}`;
+}
+function renderInfo(){
+  const E=eff(),p=E.p,d=DOMAINS[p.d],A=arStatus(E);
+  const arList=arNames(E.arName,p),enList=enNames(E.enName);
+  const link=enLink(E.enName);
+  const src=FONTSHARE[E.enName]?'Fontshare':(NOT_WEB.has(E.enName)?'ثبّته على جهازك':'Google Fonts');
+  $('info').innerHTML=`
+  <div class="info-h"><span class="num">${String(p.n).padStart(2,'0')}</span><b>${esc(d.n)}</b><span class="badge ${p.free?'ok':'cm'}">${p.free?'عربي مجاني':'عربي تجاري'}</span>${p.id&&/DIMA|SABA|DR\. SMILE|ROWAD|SHAWARMA/.test(p.kick)?'<span class="badge ok" style="background:var(--acc-soft);color:var(--acc)">مستوحاة من مشروع حقيقي</span>':''}</div>
+  <div class="two">
+    <div class="fcard"><div class="lbl"><span>الخط العربي</span>${A.badge}</div>
+      <div class="fname">${esc(E.arName)}</div>
+      <div class="fs" dir="rtl" style="font-family:${famCss(arList,E.arW)};font-weight:${E.arW}">أبجد هوز حطي ١٢٣</div>
+      <div class="st">${A.st}</div></div>
+    <div class="fcard"><div class="lbl"><span>الخط الإنجليزي</span><span class="badge ok">مجاني ✓</span></div>
+      <div class="fname" dir="ltr">${esc(E.enName)} <span style="font-weight:500;color:var(--mut)">· ${E.enW}</span></div>
+      <div class="fs" dir="ltr" style="font-family:${famCss(enList,E.enW)};font-weight:${E.enW}">Aa Bb Cc 0123</div>
+      <div class="st">${link?`<a href="${link}" target="_blank" rel="noopener" style="color:var(--acc)">${src} ↗</a>`:src}</div></div>
+  </div>
+  <div class="bars"><div><span>AR ${E.arP}%</span><i style="width:${cl(E.arP,5,100)*0.7}%"></i></div><div class="en"><span>EN ${E.enP}%</span><i style="width:${cl(E.enP,5,100)*0.7}%"></i></div></div>
+  <div class="note"><h4>ليه بيليقوا مع بعض؟</h4><p>${esc(p.why)}</p></div>
+  <div class="note tip"><h4>سر التكويم</h4><p>${esc(p.tip)}</p></div>
+  <div class="chips"><b>تنفع في:</b>${p.use.split('·').map(u=>`<span class="c">${esc(u.trim())}</span>`).join('')}
+    ${!p.free&&p.alt?`<b style="margin-inline-start:6px">بديل مجاني للعربي:</b><button class="sm" data-useAlt="1">${esc(p.alt)}</button>`:''}</div>`;
+}
+
+/* ---------- كروت التوليفات + فحص التوفر ---------- */
+const needsInstall=p=>!GF_AR.has(p.ar);
+const usable=p=>!needsInstall(p)||!!findMine(p.ar)||fontPresent(p.ar);
+const own=p=>needsInstall(p)?((findMine(p.ar)||fontPresent(p.ar))?'<em class="own">✓ عندك</em>':'<em class="own no">غير مثبّت</em>'):'';
+const matchQ=(p,q)=>{
+  const k=normName(q);
+  return [p.en,p.ar,p.alt,p.h,p.e,p.kick,p.use,DOMAINS[p.d].n,DOMAINS[p.d].en].some(x=>normName(x||'').includes(k));
+};
+function renderCards(){
+  const q=S.q.trim();
+  let list=q?PAIRS.filter(p=>matchQ(p,q)):PAIRS.filter(p=>p.d===S.dom);
+  const total=list.length;
+  if(S.freeOnly)list=list.filter(p=>p.free);
+  if(S.ownOnly)list=list.filter(usable);
+  if(q)list=list.slice(0,40);
+  const P0=pal();
+  {const need=PAIRS.filter(needsInstall),have=need.filter(p=>findMine(p.ar)||fontPresent(p.ar));
+   $('ownInfo').textContent=`خطوط عربي محتاجة تثبيت: متاح عندك ${have.length} من ${need.length}`+(device.length?'':' · اضغط «اكتشف خطوطي» فوق عشان الأداة تتعرّف على اللي عندك');}
+  $('pairsTitle').textContent=q?`🔎 نتائج البحث (${list.length})`:`✨ توليفات ${DOMAINS[S.dom].n} (${list.length}${(S.freeOnly||S.ownOnly)?` من ${total}`:''})`;
+  $('pairs').innerHTML=list.length?list.map(p=>{
+    const P=q?DOMAINS[p.d].pals[0]:P0;
+    const arHero=p.arP>=p.enP,base=22;
+    const as=arHero?base:base*p.arP/p.enP,es=arHero?base*p.enP/p.arP:base;
+    const arFam=famCss(arNames(p.ar,p),p.arW),enFam=famCss(enNames(p.en),p.enW);
+    return `<button class="pc ${p.id===S.pid?'sel':''}" data-pair="${p.id}" dir="rtl" style="background:${P.bg}">
+      <span class="pc-n" style="color:${P.h}">${q?DOMAINS[p.d].ic+' ':''}${String(p.n).padStart(2,'0')}</span><i class="pc-l ${p.free?'ok':'cm'}" title="${p.free?'عربي مجاني':'عربي تجاري'}"></i>${own(p)}
+      <span style="order:${arHero?1:2};font-family:${arFam};font-weight:${p.arW};font-size:${as.toFixed(1)}px;color:${P.h}">${esc(p.h)}</span>
+      <span style="order:${arHero?2:1};font-family:${enFam};font-weight:${p.enW};font-size:${es.toFixed(1)}px;color:${P.e}" dir="ltr">${esc(p.e)}</span>
+      <small style="color:${P.s}">${esc(p.en)} + ${esc(p.ar)}</small></button>`}).join(''):'<div class="empty">مفيش توليفات بالشكل ده. جرّب كلمة تانية أو ألغِ الفلاتر.</div>';
+}
+
+/* ---------- لوحة الجانب ---------- */
+const FIELDS=[['kick','السطر الصغير (Kicker · إنجليزي)',1],['h','العنوان العربي',0],['e','الكلمة الإنجليزي / الرقم',1],['sub','سطر الشرح',1],['cta','زر الدعوة (CTA)',1]];
+function renderTextFields(){
+  const t=texts();
+  $('dynFields').innerHTML=FIELDS.map(([k,l,tog])=>`<div class="dyn-field"><label for="dyn-${k}"><span>${l}</span>${tog?`<span style="font-weight:500"><input type="checkbox" data-vis="${k}" ${S.vis[k]===0?'':'checked'}> إظهار</span>`:''}</label>
+    <div class="dyn-row-wrap"><input type="text" id="dyn-${k}" data-dyn="${k}" value="${esc(t[k])}" dir="auto">${k==='h'?'<button class="sm" id="addKashida" type="button" title="إضافة كشيدة (تطويل الحرف)">ـ كشيدة</button>':''}</div></div>`).join('');
+  const P=pal();
+  if($('cBg')){$('cBg').value=P.bg;$('cH').value=P.h;$('cE').value=P.e}
+}
+const WOPT=(cur,list)=>list.map(w=>`<option value="${w}" ${+cur===w?'selected':''}>${w}</option>`).join('');
+function renderCtrls(){
+  const E=eff();
+  $('ctrls').innerHTML=`
+  <div class="f-row"><span>حجم البطل</span><div><input type="range" data-ov="size" min="24" max="150" value="${Math.round(E.size)}"> <output>${Math.round(E.size)}px</output></div></div>
+  <div class="f-row"><span>عربي AR %</span><div><input type="range" data-ov="arP" min="20" max="140" value="${E.arP}"> <output>${E.arP}%</output></div></div>
+  <div class="f-row"><span>إنجليزي EN %</span><div><input type="range" data-ov="enP" min="20" max="140" value="${E.enP}"> <output>${E.enP}%</output></div></div>
+  <div class="f-row"><span>ميل الإنجليزي</span><div><input type="range" data-ov="rot" min="-15" max="15" step="1" value="${E.rot}"> <output>${E.rot}°</output></div></div>
+  <div class="f-row"><span>تداخل عربي/إنجليزي</span><div><input type="range" data-ov="ovGap" min="-30" max="60" step="2" value="${E.ovGap}"> <output>${E.ovGap}%</output></div></div>
+  <div class="f-row"><span>تباعد السطر الصغير</span><div><input type="range" data-ov="kls" min="0" max="0.7" step="0.05" value="${E.kls}"> <output>${E.kls}em</output></div></div>
+  <div class="f-row"><span>وزن العربي</span><select data-ovs="arW">${WOPT(E.arW,[300,400,500,600,700,800,900])}</select></div>
+  <div class="f-row"><span>وزن الإنجليزي</span><select data-ovs="enW">${WOPT(E.enW,[300,400,500,600,700,800,900])}</select></div>`;
+  $('ratioBtns').innerHTML=[[100,50],[100,55],[100,45],[70,100],[100,100]].map(([a,b])=>`<button class="sm ${E.arP===a&&E.enP===b?'on':''}" data-ratio="${a},${b}">AR ${a} / EN ${b}</button>`).join('')+'<button class="sm" data-ratio="reset">↺ الأصلي</button>';
+}
+function renderFontInputs(){
+  const E=eff(),p=E.p;
+  $('ovAr').value=E.arName;$('ovEn').value=E.enName;$('ovBody').value=S.body;
+  $('fontBtns').innerHTML=(!p.free&&p.alt&&E.arName!==p.alt?`<button class="sm" data-useAlt="1">استخدم البديل المجاني (${esc(p.alt)})</button>`:'')+
+    (Object.keys(S.ov).some(k=>k==='ar'||k==='en')?'<button class="sm" data-resetFonts="1">↺ خطوط التوليفة الأصلية</button>':'');
+  const names=a=>[...new Set(a)].sort((x,y)=>x.localeCompare(y));
+  const ar=names([...PAIRS.map(x=>x.ar),...PAIRS.map(x=>x.alt).filter(Boolean),...GF_AR,...mine.map(f=>f.name),...device]);
+  const en=names([...PAIRS.map(x=>x.en),...Object.keys(FONTSHARE),...SAFE_BODY.en,...mine.map(f=>f.name),...device]);
+  $('arFonts').innerHTML=ar.map(n=>`<option value="${esc(n)}">`).join('');
+  $('enFonts').innerHTML=en.map(n=>`<option value="${esc(n)}">`).join('');
+}
+function renderCats(){
+  $('cats').innerHTML=DOMAINS.map((d,i)=>`<button data-dom="${i}" class="${i===S.dom?'on':''}">${d.ic} ${d.n} <small>${PAIRS.filter(p=>p.d===i).length}</small></button>`).join('');
+  const d=DOMAINS[S.dom];
+  $('domIntro').textContent=d.intro;
+  $('domRules').innerHTML=d.rules.map((r,i)=>`<div class="rule"><b>${i+1}</b><span>${esc(r)}</span></div>`).join('');
+  $('palettes').innerHTML=d.pals.map((p,i)=>`<button class="pal-dot ${i===S.pal?'on':''}" data-pal="${i}" style="background:${p.bg};box-shadow:inset 0 0 0 5px ${p.e}" title="باليت ${i+1}"></button>`).join('');
+  [...$('fmtSeg').children].forEach(b=>b.classList.toggle('on',b.dataset.fmt===S.fmt));
+  [...$('dirSeg').children].forEach(b=>b.classList.toggle('on',b.dataset.dir===S.dir));
+}
+function renderFavs(){
+  $('favs').innerHTML=favs.length?favs.map((f,i)=>{const p=PAIRS.find(x=>x.id===f.pid);if(!p)return '';
+    return `<div class="item"><b>${String(p.n).padStart(2,'0')} · ${esc(DOMAINS[p.d].n)}<br><small style="color:var(--mut)">${esc((f.ov&&f.ov.en)||p.en)} + ${esc((f.ov&&f.ov.ar)||p.ar)}</small></b><button data-use="${i}">تطبيق</button><button data-rm="${i}">✕</button></div>`}).join(''):'<p class="hint" style="margin:0">اضغط «حفظ» للاحتفاظ بأفضل التنسيقات.</p>';
+}
+function renderRules(){
+  $('rules101').innerHTML=RULES101.map(([t,d],i)=>`<div class="rule"><b>${i+1}</b><span><b style="all:unset;font-weight:800">${esc(t)}:</b> ${esc(d)}</span></div>`).join('');
+  $('licList').innerHTML=LIC101.map(x=>`<li>${esc(x)}</li>`).join('');
+}
+function renderAll(){
+  renderCats();renderPoster();renderInfo();renderCards();renderTextFields();renderCtrls();renderFontInputs();renderFavs();
+}
+function selectPair(id,keepOv){
+  const p=PAIRS.find(x=>x.id===id);if(!p)return;
+  S.pid=id;S.dom=p.d;if(S.pal>=DOMAINS[p.d].pals.length)S.pal=0;
+  if(!keepOv)S.ov={};
+}
+
+/* ---------- تخزين الخطوط (IndexedDB) ---------- */
+let db=null;
+function openDB(){return new Promise(r=>{try{const q=indexedDB.open('fontpairs_studio',1);q.onupgradeneeded=()=>q.result.createObjectStore('f',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})}
+function put(f){try{db&&db.transaction('f','readwrite').objectStore('f').put({id:f.id,name:f.name,lang:f.lang||'both',cat:f.cat||'any',kind:f.kind||'b',data:f.data})}catch(e){$('upMsg').textContent='تنبيه: مساحة المتصفح امتلأت، لم يتم حفظ آخر خط.'}}
+function del(id){try{db&&db.transaction('f','readwrite').objectStore('f').delete(id)}catch(e){}}
+async function reg(f){if(f.data){const ff=new FontFace(f.id,f.data.slice(0));await ff.load();document.fonts.add(ff);f.css=f.id}else f.css=f.name}
+async function add(name,data){
+  let n=name,k=2;
+  while(mine.some(f=>f.name===n))n=name+' '+k++;
+  const f={id:'uf'+Date.now()+Math.random().toString(36).slice(2),name:n,data,lang:'both',cat:'any',kind:'b'};
+  await reg(f);mine.push(f);put(f);
+  SMART_POOL.ready=false;
+}
+async function addFiles(list){
+  let ok=0,bad=0;$('upMsg').textContent='جاري التحميل...';
+  for(const x of list){try{await add(x.name.replace(/\.(ttf|otf|woff2?)$/i,''),await x.arrayBuffer());ok++}catch(e){bad++}}
+  $('upMsg').textContent=`تم إضافة ${ok} خط`+(bad?` · تعذر قراءة ${bad} ملف`:'');
+  SMART_POOL.ready=false;
+  drawMine();renderAll();
+}
+function drawMine(){
+  drawDevice();
+  $('mine').innerHTML=mine.map((f,i)=>`<div class="item"><b style="font-family:'${cssName(f.name)}'">${esc(f.name)}</b>
+    <button data-mine-use="${i}:ar">عربي</button><button data-mine-use="${i}:en">إنجليزي</button><button data-del="${i}">✕</button></div>`).join('');
+}
+function drawDevice(){
+  const all=[...mine.map(f=>({name:f.name,mine:1})),...device.filter(n=>!mine.some(f=>f.name===n)).map(n=>({name:n}))];
+  $('dCtl').hidden=!all.length;
+  const q=$('dSearch').value.trim().toLowerCase(),t=esc($('dSample').value);
+  $('dList').innerHTML=all.filter(f=>f.name.toLowerCase().includes(q)).slice(0,150).map(f=>`
+    <div class="df"><small>${esc(f.name)}</small><div class="s" dir="auto" style="font-family:'${cssName(f.name)}'">${t}</div>
+    <div class="acts" data-name="${esc(f.name)}"><button data-dev="ar">عربي</button><button data-dev="en">إنجليزي</button><button data-dev="body">نص صغير</button>${f.mine?'':'<button data-keep="1">＋ لخطوطي</button>'}</div></div>`).join('');
+}
+async function scanDevice(){
+  const say=t=>{$('dMsg').textContent=t};
+  if(!window.queryLocalFonts){say('المتصفح لا يدعم القراءة المباشرة. استخدم Chrome أو Edge على الكمبيوتر، أو اختر فولدر الخطوط.')}
+  else try{
+    const l=await window.queryLocalFonts();
+    l.forEach(f=>{(devW[f.family]=devW[f.family]||new Set()).add(styleW(f.style||''))});
+    say('جاري فحص دعم الحروف العربي في كل خط...');await probeCaps(l);
+    device=[...new Set(l.map(f=>f.family))].sort((a,b)=>a.localeCompare(b));
+    Object.keys(presCache).forEach(k=>delete presCache[k]);
+    SMART_POOL.ready=false;
+    say(device.length?`تم العثور على ${device.length} خط.`:'لم يتم العثور على خطوط. تأكد من السماح بالإذن.');
+  }catch(e){say('تم رفض الإذن. اسمح بالوصول للخطوط من إعدادات الموقع ثم أعد المحاولة، أو اختر فولدر الخطوط.')}
+  drawDevice();renderAll();
+}
+
+/* ---------- تصدير PNG (1x / 2x) ---------- */
+$('exportPng').onclick=async()=>{
+  try{
+    document.activeElement&&document.activeElement.blur();
+    fitText();await document.fonts.ready;fitText();
+    const po=$('poster'),P=po.getBoundingClientRect(),pl=pal(),lay=dom().lay;
+    const scaleMul=+($('pngScale')?.value||1);
+    const W=(S.fmt==='fmt-land'?1600:1080)*scaleMul,k=W/P.width;
+    const cv=document.createElement('canvas');cv.width=W;cv.height=Math.round(P.height*k);
+    const g=cv.getContext('2d');
+    g.fillStyle=pl.bg;g.fillRect(0,0,W,cv.height);g.scale(k,k);
+    const clear=c=>c==='transparent'||/, 0\)$/.test(c);
+    const box=(x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,Math.min(r,h/2,w/2)):g.rect(x,y,w,h)};
+    const rtl=po.dir==='rtl';
+    if(lay==='clean'){g.fillStyle=pl.e;g.fillRect(rtl?P.width-11:0,0,11,P.height)}
+    if(lay==='data'){g.fillStyle=pl.e;g.fillRect(0,0,P.width,12)}
+    if(lay==='lux'||lay==='tech'){g.globalAlpha=lay==='tech'?.7:.35;g.strokeStyle=lay==='tech'?pl.e:getComputedStyle(po).color;g.lineWidth=1;box(14,14,P.width-28,P.height-28,lay==='tech'?4:10);g.stroke();g.globalAlpha=1}
+    for(const el of po.children){
+      if(el.matches('.z-overlay,.kv-layer'))continue;
+      const rot=+(el.dataset.rot||0);const oldT=el.style.transform;
+      if(rot)el.style.transform='none';
+      const s=getComputedStyle(el),r=el.getBoundingClientRect(),x=r.left-P.left,y=r.top-P.top;
+      if(!r.width||!r.height){el.style.transform=oldT;continue}
+      g.save();
+      if(rot){const cx0=x+r.width/2,cy0=y+r.height/2;g.translate(cx0,cy0);g.rotate(rot*Math.PI/180);g.translate(-cx0,-cy0)}
+      g.globalAlpha=+s.opacity;
+      if(!clear(s.backgroundColor)){g.fillStyle=s.backgroundColor;box(x,y,r.width,r.height,parseFloat(s.borderTopLeftRadius)||0);g.fill()}
+      const line=(w,st,c,x1,y1,x2,y2)=>{if(!parseFloat(w)||st==='none')return;g.strokeStyle=c;g.lineWidth=parseFloat(w);g.setLineDash(st==='dashed'?[4,3]:[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([])};
+      line(s.borderTopWidth,s.borderTopStyle,s.borderTopColor,x,y,x+r.width,y);
+      line(s.borderBottomWidth,s.borderBottomStyle,s.borderBottomColor,x,y+r.height,x+r.width,y+r.height);
+      const lw=parseFloat(s.borderLeftWidth)/2,rw=parseFloat(s.borderRightWidth)/2;
+      line(s.borderLeftWidth,s.borderLeftStyle,s.borderLeftColor,x+lw,y,x+lw,y+r.height);
+      line(s.borderRightWidth,s.borderRightStyle,s.borderRightColor,x+r.width-rw,y,x+r.width-rw,y+r.height);
+      if(el.classList.contains('p-div')){g.fillStyle=s.backgroundColor;box(x,y,r.width,r.height,99);g.fill()}
+      const lines=[],walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+      for(let node;(node=walk.nextNode());)for(const m of node.data.matchAll(/\S+/g)){
+        const rg=document.createRange();rg.setStart(node,m.index);rg.setEnd(node,m.index+m[0].length);
+        const q=rg.getBoundingClientRect(),cy=q.top+q.height/2;
+        let L=lines.find(l=>Math.abs(l.cy-cy)<q.height/3);
+        if(!L)lines.push(L={cy,l:q.left,r:q.right,parts:[]});
+        L.l=Math.min(L.l,q.left);L.r=Math.max(L.r,q.right);
+        const last=L.parts[L.parts.length-1];
+        if(last&&last.node===node)last.b=m.index+m[0].length;else L.parts.push({node,a:m.index,b:m.index+m[0].length});
+      }
+      const tt=el.classList.contains('p-kick');
+      g.fillStyle=s.color;g.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+      g.direction=s.direction;g.textAlign='center';g.textBaseline='alphabetic';
+      if('letterSpacing' in g)g.letterSpacing=s.letterSpacing==='normal'?'0px':s.letterSpacing;
+      const fm=g.measureText('Hgأ'),dy=(fm.fontBoundingBoxAscent-fm.fontBoundingBoxDescent)/2||0;
+      for(const L of lines){
+        let str=L.parts.map(p=>p.node.data.slice(p.a,p.b)).join(' ');if(tt)str=str.toUpperCase();
+        const mw=g.measureText(str).width,dom0=L.r-L.l;
+        g.fillText(str,(L.l+L.r)/2-P.left,L.cy-P.top+dy,mw>dom0*1.03?dom0:undefined);
+      }
+      if('letterSpacing' in g)g.letterSpacing='0px';
+      g.restore();
+      if(rot)el.style.transform=oldT;
+    }
+    const a=document.createElement('a');
+    a.download=`font-pair-${S.pid}.png`;a.href=cv.toDataURL('image/png');a.click();
+    $('msg').textContent='تم تحميل الصورة ✓';
+  }catch(e){$('msg').textContent='تعذّر تصدير الصورة: '+e.message}
+};
+
+/* ---------- نسخ الوصفة ---------- */
+$('copy').onclick=async()=>{
+  const E=eff(),P=pal(),p=E.p,d=dom();
+  const lic=p.free||E.arName!==p.ar?'مجاني':`تجاري (راجع الرخصة)${p.alt?` · البديل المجاني: ${p.alt}`:''}`;
+  const s=`=== Font Pairs Studio ===\nالمجال: ${d.n} · توليفة ${String(p.n).padStart(2,'0')}\n`+
+   `العربي: ${E.arName} · وزن ${E.arW} · ${E.arP}% (${Math.round(E.size*E.arP/100)}px) — ${lic}\n`+
+   `الإنجليزي: ${E.enName} · وزن ${E.enW} · ${E.enP}% (${Math.round(E.size*E.enP/100)}px)${E.rot?` · ميل ${E.rot}°`:''} — مجاني\n`+
+   `النص الصغير: ${S.body}\n`+
+   `سر التكويم: ${p.tip}\n`+
+   `الألوان (HEX): الخلفية ${P.bg} | العنوان ${P.h} | الكلمة الإنجليزي ${P.e} | الشرح ${P.s}`;
+  try{await navigator.clipboard.writeText(s);$('msg').textContent='تم نسخ الخطوط والأحجام وأكواد الألوان ✓'}catch(e){$('msg').textContent=s}
+};
+$('fav').onclick=()=>{favs.unshift({pid:S.pid,ov:Object.assign({},S.ov),pal:S.pal,fmt:S.fmt,dir:S.dir,edits:S.edits?Object.assign({},S.edits):null});saveFavs();renderFavs();$('msg').textContent='تم حفظ التنسيق ✓'};
+
+/* ---------- اكتشاف خطوط الجهاز تلقائيًا (إذن Chrome/Edge أو فحص بديل لكل المتصفحات) ---------- */
+const PROBE=['Segoe UI','Segoe UI Variable','Tahoma','Arial','Arial Black','Times New Roman','Traditional Arabic','Simplified Arabic','Sakkal Majalla','Andalus','Arabic Typesetting','Aldhabi','Dubai','Urdu Typesetting','Courier New','Calibri','Cambria','Candara','Consolas','Corbel','Constantia','Georgia','Verdana','Trebuchet MS','Impact','Comic Sans MS','Palatino Linotype','Sylfaen','Geeza Pro','Al Bayan','Baghdad','DecoType Naskh','Damascus','Diwan Kufi','Diwan Thuluth','Farah','Farisi','KufiStandardGK','Mishafi','Nadeem','Muna','Sana','Al Nile','Helvetica Neue','Avenir','Avenir Next','Futura','Gill Sans','Didot','Baskerville','Optima','Palatino','Rockwell','American Typewriter','Copperplate','Menlo','Monaco','Hoefler Text','Bodoni 72','Big Caslon','Papyrus','Chalkduster','Marker Felt','Noteworthy','Snell Roundhand','Brush Script MT','Zapfino','Phosphate','Luminari','Bradley Hand','Roboto','Noto Sans Arabic','Noto Naskh Arabic','Noto Kufi Arabic','Droid Sans Arabic','DejaVu Sans','DejaVu Serif','Liberation Sans','Ubuntu','Cantarell','Noto Sans','Noto Serif','Open Sans','Lato'];
+async function ensureDevice(){
+  if(device.length)return;
+  if(window.queryLocalFonts){try{await scanDevice()}catch(e){}}
+  if(device.length)return;
+  Object.keys(presCache).forEach(k=>delete presCache[k]);
+  const web=new Set([...loaded].map(k=>k.split('@')[0]));
+  const cand=[...new Set([...PROBE,...GF_AR,...SAFE_BODY.ar,...SAFE_BODY.en,...PAIRS.flatMap(x=>[x.ar,x.alt,x.en])])].filter(Boolean);
+  device=cand.filter(n=>!web.has(n)&&fontPresent(n)).sort((x,y)=>x.localeCompare(y));
+  device.forEach(n=>{if(!devW[n])devW[n]=new Set([400,700])});
+  SMART_POOL.ready=false;
+  $('dMsg').textContent=device.length?`تم التعرف على ${device.length} خط من جهازك (فحص تلقائي). لقراءة كل الخطوط اضغط «اقرأ خطوط جهازي» في Chrome/Edge.`:'مفيش خطوط اتعرّف عليها من الفحص التلقائي.';
+  drawDevice();
+}
+
+/* ---------- التوليفة العشوائية الذكية (من خطوط جهازك حسب قاعدة المجال) ---------- */
+const shufHist=[];
+const rnd=(arr,n)=>arr.slice().sort(()=>Math.random()-.5).slice(0,n);
+const inkH=(name,ch)=>{_fcCtx.font=`100px "${cssName(name)}"`;return _fcCtx.measureText(ch).actualBoundingBoxAscent||0};
+async function smartShuffle(){
+  await ensureDevice();
+  if(!SMART_POOL.ready)buildSmartPool();
+  const key=DOMAINS[S.dom].k,rule=DESIGN_RULES[key]||DESIGN_RULES.prod;
+  const LOUD=['display','kufi','handwritten'],CLEAN=['sans','modern_ar'];
+  const maxW=n=>{const a=devW[n];return a&&a.size?Math.max(...a):700};
+  const fresh=a=>{const f=a.filter(x=>!shufHist.includes(x.name));return f.length?f:a};
+  const top=(arr,score,k=4)=>{const r=arr.map(f=>({f,v:score(f)+Math.random()*.6})).sort((x,y)=>y.v-x.v).slice(0,k);return r.length?r[Math.random()*r.length|0].f:null};
+  // 1) العنوان: خط قوي من نوع مناسب للمجال، ويفضّل اللي عنده وزن تقيل فعلًا
+  let arPool=SMART_POOL.ar.filter(f=>rule.ar.includes(f.type));if(!arPool.length)arPool=SMART_POOL.ar;
+  if(!arPool.length)return false;
+  const ar=top(fresh(arPool),f=>(LOUD.includes(f.type)?1:0)+(maxW(f.name)>=700?1:0)+(rule.ar.indexOf(f.type)===0?.5:0));
+  const loud=LOUD.includes(ar.type);
+  // 2) النص الصغير: خط نضيف ومقروء فقط (مش زخرفي) ومختلف عن العنوان
+  let bodyPool=SMART_POOL.ar.filter(f=>f.name!==ar.name&&(CLEAN.includes(f.type)||(key==='tech'&&f.type==='mono')));
+  if(!bodyPool.length)bodyPool=SMART_POOL.ar.filter(f=>f.name!==ar.name&&!LOUD.includes(f.type)&&f.type!=='mono');
+  if(!bodyPool.length)bodyPool=SMART_POOL.ar.filter(f=>f.name!==ar.name);
+  const body=bodyPool.length?top(bodyPool,f=>(f.type==='modern_ar'?1:0)+(devW[f.name]&&devW[f.name].has(400)?.5:0),5):ar;
+  // 3) الإنجليزي: لو العنوان صاخب يبقى الإنجليزي هادي، والعكس. بدون ما يتكرر نفس الخط
+  const enBase=(SMART_POOL.en.length?SMART_POOL.en:SMART_POOL.enAll).filter(f=>f.name!==ar.name&&f.name!==body.name);
+  let enPool=enBase.filter(f=>rule.en.includes(f.type)&&(key==='sale'||!(loud&&LOUD.includes(f.type)&&f.type!=='handwritten'||loud&&f.type==='handwritten'&&ar.type==='handwritten')));
+  if(!enPool.length)enPool=enBase.filter(f=>loud?!LOUD.includes(f.type):true);
+  if(!enPool.length)enPool=enBase;
+  const arH=inkH(ar.name,'ر')||1;   // قاعدة x-height
+  const en=top(fresh(enPool),f=>-Math.abs(inkH(f.name,'x')-arH)/arH,5);
+  // 4) الأوزان: عنوان تقيل + مساعد أخف، وتباعد أحرف للإنجليزي
+  const arW=nearW(ar.name,Math.max(rule.arW,loud?800:700));
+  let enW=en?nearW(en.name,rule.enW):rule.enW;
+  if(key!=='sale'&&Math.abs(arW-enW)<200)enW=en?nearW(en.name,arW>=700?400:700):enW;
+  const enLs=en&&en.type==='serif'?.04:(en&&['sans','mono'].includes(en.type)?.08:0);
+  [ar,en].forEach(f=>f&&shufHist.push(f.name));while(shufHist.length>10)shufHist.shift();
+  const keep={};['size','kls','ovGap'].forEach(k=>{if(S.ov[k]!==undefined)keep[k]=S.ov[k]});
+  S.ov=Object.assign(keep,{ar:ar.name,arP:rule.arP,enP:rule.enP,rot:rule.rot,arW,enW,enLs,bodyW:nearW(body.name,400)});
+  if(en)S.ov.en=en.name;
+  S.body=body.name;S.pal=Math.random()*dom().pals.length|0;S.customPal=null;
+  saveState();renderAll();
+  $('msg').textContent=`🎲 عنوان: ${ar.name} (${ar.type}) · إنجليزي: ${en?en.name+' ('+en.type+')':'—'} · نص: ${body.name}`;
+  toast('توليفة متناسقة من خطوط جهازك ✓');
+  return true;
+}
+function builtinShuffle(){
+  let pool=PAIRS.filter(p=>p.d===S.dom&&p.id!==S.pid&&(!S.freeOnly||p.free)&&(!S.ownOnly||usable(p)));
+  if(!pool.length)pool=PAIRS.filter(p=>p.d===S.dom&&p.id!==S.pid);
+  if(!pool.length)return;
+  selectPair(pool[Math.random()*pool.length|0].id);renderAll();
+}
+$('shuffle').onclick=async()=>{
+  const b=$('shuffle');b.disabled=true;
+  try{if(!(await smartShuffle()))builtinShuffle()}catch(e){console.error(e);builtinShuffle()}
+  finally{b.disabled=false}
+};
+
+$('resetTexts').onclick=()=>{S.edits=null;saveState();renderPoster();renderTextFields();$('msg').textContent='رجعت نصوص مثال التوليفة ✓'};
+
+/* ---------- الأحداث ---------- */
+document.addEventListener('click',e=>{
+  if(e.target.id==='addKashida'){
+    const inp=$('dyn-h');if(!inp)return;
+    const v=inp.value,pos=inp.selectionStart??v.length;
+    const nv=v.slice(0,pos)+'ـ'+v.slice(pos);
+    inp.value=nv;setText('h',nv);
+    const el=$('poster').querySelector('[data-k="h"]');if(el)el.innerText=nv;
+    fitSoon();inp.focus();inp.setSelectionRange(pos+1,pos+1);
+    return;
+  }
+  const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+  if(s.dom!==undefined){S.dom=+s.dom;S.q='';$('q').value='';S.pal=0;S.customPal=null;const first=PAIRS.find(p=>p.d===S.dom);selectPair(first.id);renderAll()}
+  else if(s.pair){selectPair(s.pair);renderAll();$('poster').scrollIntoView({behavior:'smooth',block:'nearest'})}
+  else if(s.pal!==undefined){S.pal=+s.pal;S.customPal=null;renderCats();renderPoster();renderCards();renderTextFields()}
+  else if(s.fmt){S.fmt=s.fmt;renderCats();renderPoster();renderCtrls()}
+  else if(s.dir){S.dir=s.dir;saveState();renderCats();renderPoster()}
+  else if(s.ratio){
+    if(s.ratio==='reset'){delete S.ov.arP;delete S.ov.enP}
+    else{const [a,c]=s.ratio.split(',').map(Number);S.ov.arP=a;S.ov.enP=c}
+    renderPoster();renderCtrls();renderInfo()}
+  else if(s.usealt){const p=getPair();S.ov.ar=p.alt;renderAll()}
+  else if(s.resetfonts){delete S.ov.ar;delete S.ov.en;renderAll()}
+  else if(s.use!==undefined){const f=favs[s.use];selectPair(f.pid);S.ov=Object.assign({},f.ov);S.pal=f.pal||0;S.fmt=f.fmt||S.fmt;S.dir=f.dir||S.dir;S.edits=f.edits?Object.assign({},f.edits):null;saveState();renderAll()}
+  else if(s.rm!==undefined){favs.splice(s.rm,1);saveFavs();renderFavs()}
+  else if(s.mineUse!==undefined){const [i,k]=s.mineUse.split(':');S.ov[k]=mine[+i].name;renderAll()}
+  else if(s.del!==undefined){const f=mine.splice(s.del,1)[0];del(f.id);SMART_POOL.ready=false;drawMine();renderAll()}
+  else if(s.dev){const n=b.parentNode.dataset.name;if(s.dev==='body'){S.body=n;saveState()}else S.ov[s.dev]=n;renderAll();$('msg').textContent='تم تطبيق الخط ✓'}
+  else if(s.keep){add(b.parentNode.dataset.name,null).then(()=>{drawMine();renderAll()})}
+});
+document.addEventListener('change',e=>{
+  const t=e.target,s=t.dataset;
+  if(t.id==='autoFit'){S.autoFit=t.checked;saveState();fitText()}
+  else if(t.id==='freeOnly'){S.freeOnly=t.checked;renderCards()}
+  else if(t.id==='ownOnly'){S.ownOnly=t.checked;renderCards()}
+  else if(s.ovs){S.ov[s.ovs]=+t.value;renderPoster();renderInfo()}
+  else if(s.vis){S.vis[s.vis]=t.checked?1:0;saveState();renderPoster()}
+  else if(t.id==='ovAr'){const v=t.value.trim();if(v&&v!==getPair().ar)S.ov.ar=v;else delete S.ov.ar;renderAll()}
+  else if(t.id==='ovEn'){const v=t.value.trim();if(v&&v!==getPair().en)S.ov.en=v;else delete S.ov.en;renderAll()}
+  else if(t.id==='ovBody'){S.body=t.value.trim()||'IBM Plex Sans Arabic';saveState();renderPoster()}
+});
+document.addEventListener('input',e=>{
+  const t=e.target,s=t.dataset;
+  if(t.id==='q'){S.q=t.value;renderCards()}
+  else if(s.ov){
+    S.ov[s.ov]=+t.value;
+    const out=t.parentNode.querySelector('output');
+    out.textContent=t.value+({size:'px',arP:'%',enP:'%',ovGap:'%',rot:'°',kls:'em'}[s.ov]||'');
+    renderPoster();
+  }
+  else if(s.dyn){setText(s.dyn,t.value);const el=$('poster').querySelector(`[data-k="${s.dyn}"]`);if(el)el.innerText=t.value;fitSoon();checkContrast()}
+  else if(t.isContentEditable&&s.k){
+    setText(s.k,t.innerText);const inp=$('dyn-'+s.k);if(inp)inp.value=t.innerText;fitSoon();
+  }
+  else if(t.id==='dSearch'||t.id==='dSample')drawDevice();
+});
+$('scan').onclick=scanDevice;
+$('scanTop').onclick=async()=>{await scanDevice();$('msg').textContent=$('dMsg').textContent};
+$('folderBtn').onclick=()=>$('folder').click();
+$('folder').onchange=async e=>{
+  const l=[...e.target.files].filter(f=>/\.(ttf|otf|woff2?)$/i.test(f.name));e.target.value='';
+  if(!l.length){$('dMsg').textContent='لا توجد ملفات خطوط في المجلد.';return}
+  await addFiles(l);$('dMsg').textContent=$('upMsg').textContent;
+};
+$('files').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+const dz=$('drop');
+dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};
+dz.ondragleave=()=>dz.classList.remove('over');
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');addFiles([...e.dataTransfer.files])};
+$('addLocal').onclick=async()=>{const v=$('local').value.trim().replace(/['"\\]/g,'');if(!v)return;await add(v,null);$('local').value='';drawMine();renderAll()};
+document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>{fitSoon();checkContrast()});
+new ResizeObserver(fitSoon).observe($('poster'));
+$('autoFit').checked=S.autoFit;
+
+
+/* ---------- منتقي الخطوط (عربي / إنجليزي / نص صغير) ---------- */
+const PK={t:null,src:'all',q:''};
+const PK_L={ar:'الخط العربي',en:'الخط الإنجليزي',body:'خط النص الصغير'};
+function pickerItems(t){
+  if(!SMART_POOL.ready)buildSmartPool();
+  const m=new Map(),put=(n,k)=>{if(n&&!m.has(n))m.set(n,k)};
+  if(t==='en'){
+    SMART_POOL.enAll.forEach(f=>put(f.name,'dev'));
+    [...Object.keys(FONTSHARE),...SAFE_BODY.en,...PAIRS.map(x=>x.en)].forEach(n=>put(n,'web'));
+  }else{
+    SMART_POOL.ar.forEach(f=>put(f.name,'dev'));
+    [...GF_AR,...SAFE_BODY.ar].forEach(n=>put(n,'web'));
+    PAIRS.flatMap(x=>[x.ar,x.alt]).forEach(n=>put(n,GF_AR.has(n)?'web':'pair'));
+  }
+  return [...m].map(([name,src])=>({name,src})).sort((a,b)=>a.name.localeCompare(b.name));
+}
+function openPicker(t){
+  PK.t=PK.t===t?null:t;PK.q='';
+  const box=$('fpPicker');
+  if(!PK.t){box.hidden=true;return}
+  box.hidden=false;
+  box.innerHTML=`<div class="ph" style="margin:0 0 8px"><h2 style="margin:0">اختر ${PK_L[t]}</h2><button class="sm" type="button" data-fp-close="1">✕ إغلاق</button></div>
+  <input type="search" id="fpQ" placeholder="🔍 ابحث باسم الخط" style="width:100%">
+  <div class="seg" id="fpSrc" style="margin:8px 0">${[['all','الكل'],['dev','جهازي'],['web','أونلاين'],['pair','تجاري']].map(([k,l])=>`<button type="button" data-fp-src="${k}" class="${PK.src===k?'on':''}">${l}</button>`).join('')}</div>
+  <div class="bar" style="margin:0 0 8px"><button class="sm" type="button" data-fp-scan="1">🔍 اقرأ خطوط جهازي</button></div>
+  <div id="fpList"></div>`;
+  renderPickerList();
+  $('fpQ').focus();
+}
+function renderPickerList(){
+  const list=$('fpList');if(!PK.t||!list)return;
+  const E=eff(),cur=PK.t==='ar'?E.arName:PK.t==='en'?E.enName:S.body;
+  const q=PK.q.trim().toLowerCase();
+  const all=pickerItems(PK.t).filter(i=>(PK.src==='all'||i.src===PK.src)&&i.name.toLowerCase().includes(q));
+  const items=all.slice(0,120);
+  const sample=PK.t==='en'?'Aa Bb Hamburgefons 0123':'أبجد هوز حطي ١٢٣ — مذاق';
+  const tag={dev:'<span class="badge ok">جهازك</span>',web:'<span class="badge ok">أونلاين</span>',pair:'<span class="badge cm">تجاري</span>'};
+  [...$('fpSrc').children].forEach(b=>b.classList.toggle('on',b.dataset.fpSrc===PK.src));
+  list.innerHTML=items.length?items.map(i=>`<button type="button" class="fp-row ${i.name===cur?'on':''}" data-fp="${esc(i.name)}">
+    <span class="fp-n"><span dir="ltr">${esc(i.name)}</span>${tag[i.src]}</span>
+    <span class="fp-s" dir="${PK.t==='en'?'ltr':'rtl'}" style="font-family:${famCss(expand(i.name),500)}">${sample}</span></button>`).join('')
+    +(all.length>items.length?`<p class="hint">معروض ${items.length} من ${all.length}، استخدم البحث لتضييق القائمة.</p>`:'')
+    :'<p class="hint">مفيش خطوط بالشكل ده. جرّب «اقرأ خطوط جهازي» أو غيّر التصنيف.</p>';
+}
+function applyFont(t,name){
+  const p=getPair();
+  if(t==='ar'){if(name!==p.ar)S.ov.ar=name;else delete S.ov.ar}
+  else if(t==='en'){if(name!==p.en)S.ov.en=name;else delete S.ov.en}
+  else{S.body=name;saveState()}
+  renderAll();renderPickerList();
+  $('msg').textContent=`تم تطبيق «${name}» على ${PK_L[t]} ✓`;
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+  if(s.pick)openPicker(s.pick);
+  else if(s.fpClose!==undefined){PK.t=null;$('fpPicker').hidden=true}
+  else if(s.fpSrc){PK.src=s.fpSrc;renderPickerList()}
+  else if(s.fpScan!==undefined){b.disabled=true;await ensureDevice();b.disabled=false;renderAll();renderPickerList()}
+  else if(s.fp!==undefined)applyFont(PK.t,s.fp);
+  else if(s.rand){
+    await ensureDevice();
+    const t=s.rand,items=pickerItems(t).filter(i=>i.src!=='pair'),dev=items.filter(i=>i.src==='dev');
+    const pool=dev.length?dev:items;if(pool.length)applyFont(t,pool[Math.random()*pool.length|0].name);
+  }
+});
+document.addEventListener('input',e=>{if(e.target.id==='fpQ'){PK.q=e.target.value;renderPickerList()}});
+
+/* التبويبات والألوان المخصصة */
+$('asideTabs').onclick=e=>{
+  const b=e.target.closest('button[data-tab]');if(!b)return;
+  const tab=b.dataset.tab;
+  [...$('asideTabs').children].forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.toggle('on',p.dataset.pane===tab));
+};
+const applyCustomCol=()=>{
+  const base=Object.assign({},dom().pals[S.pal]||dom().pals[0]);
+  base.bg=$('cBg').value;base.h=$('cH').value;base.e=$('cE').value;
+  S.customPal=base;renderPoster();renderCards();
+};
+['cBg','cH','cE'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',applyCustomCol)});
+if($('resetCols'))$('resetCols').onclick=()=>{S.customPal=null;renderPoster();renderCards();renderTextFields()};
+
+renderRules();renderAll();drawMine();
+openDB().then(x=>{
+  db=x;if(!db)return;
+  const q=db.transaction('f').objectStore('f').getAll();
+  q.onsuccess=async()=>{for(const f of q.result){try{await reg(f);mine.push(f)}catch(e){}}SMART_POOL.ready=false;drawMine();renderAll()};
+});
+
+/* === إضافات النسخة المدمجة الاحترافية (Ultimate) === */
+const DISPLAY_SET = new Set(['Lalezar','Changa','Kufam','Marhey','Beiruti','Blaka','TAKEAWAY','LANTX','Zaatar','Lazeez','Molsaq Arabic','Hacen Casablanca Heavy','Swissra Condensed','Hacen Extender X4 Deep','DG Bebo','Qatar2022 Arabic','Hacen Extender X-Slant','Hacen Promoter','Abdo Master','Mawzoon','TROX','LAXR','Jenine','AA-TYPO','Zanjabeel','Tarkeeba Filled','Kufigraph','VEXA','TIDO','Hacen Digital Arabia XL','Lava Arabic','VLAX','Bebas AR','Handjet','Black Clover Arabic','Matin','Kufyan Arabic']);
+
+function toast(msg){
+  const t = $('toastPro'); if(!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(()=>t.classList.remove('show'), 2300);
+}
+
+const _origRenderPoster = renderPoster;
+renderPoster = function(){
+  const _keep = ['show-z','minimal-70','kv-mode'].filter(c=>$('poster').classList.contains(c));
+  _origRenderPoster();
+  const po = $('poster');
+  po.classList.add(..._keep);
+  const t = texts(), E = eff();
+  const arFam = famCss(arNames(E.arName, E.p), E.arW);
+  const firstWord = (t.h || 'مذاق').trim().split(/\s+/)[0];
+  const ovHTML = `
+    <div class="z-overlay">
+      <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;opacity:.75">
+        <path d="M 88 12 L 12 12 L 78 78 L 12 88" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3,2" fill="none"/>
+      </svg>
+      <div class="z-step z-1">1</div>
+      <div class="z-step z-2">2</div>
+      <div class="z-step z-3">3</div>
+      <div class="z-step z-4">4</div>
+    </div>
+    <div class="kv-layer">
+      <div class="kv-word" style="font-family:${arFam}">${esc(firstWord)}</div>
+      <div class="kv-box">المنتج يغطي<br>وسط الكلمة<br>(المخ يكملها)</div>
+    </div>`;
+  po.insertAdjacentHTML('beforeend', ovHTML);
+  if($('posterStage') && $('posterStage').classList.contains('compare-mode')) renderCompareB();
+  fitSoon();
+};
+
+const _origRenderInfo = renderInfo;
+renderInfo = function(){
+  _origRenderInfo();
+  const E = eff(), body = S.body;
+  const hDisp = DISPLAY_SET.has(E.arName), bDisp = DISPLAY_SET.has(body);
+  let score = 94, color = 'var(--ok)', label = 'ممتاز ✓', msg = 'نجم واضح (العنوان) + مساعد هادئ (النص الصغير). تباين متوازن يحقق القاعدة الذهبية.';
+  if(hDisp && bDisp){
+    score = 45; color = 'var(--bad)'; label = 'خناقة! ⚠️';
+    msg = 'خطين نجم في نفس التصميم! العين هتتشتت. اجعل النص الصغير خطاً هادئاً مثل IBM Plex Sans Arabic أو Tajawal.';
+  } else if(E.arName === body){
+    score = 72; color = 'var(--warn)'; label = 'آمن (نفس العائلة)';
+    msg = 'نفس العائلة خيار آمن جداً؛ تأكد من فرق واضح في الوزن والحجم (100% للعنوان / 50% للمساعد).';
+  }
+  const box = `<div class="harmony-box">
+    <div class="harmony-top"><span>مؤشر «تباين… مش خناقة»</span><span style="color:${color}">${score}% ${label}</span></div>
+    <div class="harmony-bar"><div class="harmony-fill" style="width:${score}%;background:${color}"></div></div>
+    <div style="color:var(--mut);font-size:12px">${msg}</div>
+  </div>`;
+  $('info').insertAdjacentHTML('beforeend', box);
+};
+
+let comparePid = PAIRS[1] ? PAIRS[1].id : PAIRS[0].id;
+function renderCompareB(){
+  const pb = $('posterB'); if(!pb) return;
+  const p = PAIRS.find(x=>x.id===comparePid) || PAIRS[0];
+  const P = pal(), t = texts(), d = DOMAINS[p.d];
+  const arFam = famCss(arNames(p.ar, p), p.arW), enFam = famCss(enNames(p.en), p.enW);
+  const bodyFam = famCss([...new Set([...expand(S.body),'IBM Plex Sans Arabic'])], 500);
+  pb.style.background = P.bg; pb.style.color = P.s;
+  pb.style.setProperty('--p-e', P.e); pb.style.setProperty('--p-bb', P.bb); pb.style.setProperty('--p-bf', P.bf);
+  pb.className = `lay-${d.lay} fmt-${S.fmt.replace('fmt-','')}`;
+  pb.dir = S.dir;
+  const opts = PAIRS.map(x=>`<option value="${x.id}" ${x.id===comparePid?'selected':''}>${DOMAINS[x.d].ic} ${String(x.n).padStart(2,'0')} · ${esc(x.ar)} + ${esc(x.en)}</option>`).join('');
+  pb.innerHTML = `
+    <div class="compare-head">
+      <span style="background:rgba(59,130,246,.2);color:#3b82f6;padding:3px 9px;border-radius:99px">توليفة B</span>
+      <select id="cmpSelB" aria-label="اختر توليفة للمقارنة">${opts}</select>
+    </div>
+    <div class="p-kick" style="font-family:'Montserrat',${bodyFam};color:${P.e};margin-top:26px">${esc(t.kick)}</div>
+    <div class="p-ar" dir="auto" style="font-family:${arFam};font-weight:${p.arW};font-size:38px;color:${P.h}">${esc(t.h)}</div>
+    <div class="p-en" dir="auto" style="font-family:${enFam};font-weight:${p.enW};font-size:${Math.round(38*p.enP/Math.max(p.arP,50))}px;color:${P.e}">${esc(t.e)}</div>
+    <div class="p-div"></div>
+    <div class="p-sub" style="font-family:${bodyFam};font-size:14px;color:${P.s}">${esc(t.sub)}</div>
+    <div class="p-cta" style="font-family:${bodyFam};font-size:13px">${esc(t.cta)}</div>
+    <div style="font-size:11px;opacity:.7;margin-top:6px">AR ${p.arP}% : EN ${p.enP}% · ${p.free?'مجاني ✓':'تجاري'}</div>`;
+  const sel = $('cmpSelB');
+  if(sel) sel.onchange = ()=>{ comparePid = sel.value; renderCompareB(); };
+}
+
+if($('btnCompare')) $('btnCompare').onclick = ()=>{
+  const active = $('posterStage').classList.toggle('compare-mode');
+  $('btnCompare').classList.toggle('on', active);
+  if(active) renderCompareB();
+  fitSoon();
+  toast(active ? 'تم تفعيل وضع المقارنة A/B' : 'تم إغلاق المقارنة');
+};
+if($('btnZGuide')) $('btnZGuide').onclick = ()=>{
+  const active = $('poster').classList.toggle('show-z');
+  $('btnZGuide').classList.toggle('on', active);
+};
+if($('btnMinimal')) $('btnMinimal').onclick = ()=>{
+  const active = $('poster').classList.toggle('minimal-70');
+  $('btnMinimal').classList.toggle('on', active);
+  fitSoon();
+};
+if($('btnKV')) $('btnKV').onclick = ()=>{
+  const active = $('poster').classList.toggle('kv-mode');
+  $('btnKV').classList.toggle('on', active);
+  fitSoon();
+};
+
+renderPoster();
+renderInfo();
+
+if($('themeToggle')){
+  let savedTheme = 'dark'; try{ savedTheme = localStorage.getItem('fp-theme') || 'dark'; }catch(e){}
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  $('themeToggle').textContent = savedTheme === 'dark' ? '☀️ فاتح/داكن' : '🌙 فاتح/داكن';
+  $('themeToggle').onclick = ()=>{
+    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try{ localStorage.setItem('fp-theme', next); }catch(e){}
+    $('themeToggle').textContent = next === 'dark' ? '☀️ فاتح/داكن' : '🌙 فاتح/داكن';
+  };
+}
+</script>
+<div id="toastPro">تم بنجاح ✓</div>
+</body>
+</html>
